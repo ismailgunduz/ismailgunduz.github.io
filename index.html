@@ -170,7 +170,8 @@ footer.site-footer .sf__cta:hover{border-color:#4AB3FD}
 /* design process (27 Nov 2026) */
 .pr{display:grid;grid-template-columns:repeat(5,1fr);gap:28px;position:relative}
 .pr__phase{position:relative}
-.pr__phase+.pr__phase:before{content:"";position:absolute;left:-22px;top:34px;width:16px;height:16px;border-top:2px solid var(--c);border-right:2px solid var(--c);transform:rotate(45deg);opacity:.7}
+.pr__head{position:relative}
+.pr__phase+.pr__phase .pr__head:before{content:"";position:absolute;left:-18px;top:50%;width:12px;height:12px;border-top:2px solid var(--c);border-right:2px solid var(--c);transform:translate(-50%,-50%) rotate(45deg);opacity:.75}
 .pr__head{padding:18px 20px;border-radius:16px;background:color-mix(in srgb,var(--c) 14%,transparent);border:1px solid color-mix(in srgb,var(--c) 45%,transparent)}
 .pr__n{font-size:12px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;color:var(--c)}
 .pr__head h3{font-size:21px;line-height:26px;font-weight:800;margin:6px 0 2px}
@@ -245,7 +246,7 @@ footer.site-footer{width:auto;margin:0}
 .exp__toggle{width:28px;height:28px}
 .exp__body{padding:0 0 22px;font-size:15px;line-height:24px}
 .pr{grid-template-columns:1fr;gap:26px}
-.pr__phase+.pr__phase:before{left:50%;top:-20px;width:12px;height:12px;transform:translateX(-50%) rotate(135deg)}
+.pr__phase+.pr__phase .pr__head:before{left:50%;top:-17px;transform:translate(-50%,-50%) rotate(135deg)}
 .pr__head{padding:14px 16px}
 .pr__head h3{font-size:19px;line-height:24px}
 .pr__steps{margin-top:10px;gap:10px}
