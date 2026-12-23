@@ -209,6 +209,100 @@ footer.site-footer .sf__cta:hover{border-color:#4AB3FD}
 .to-top.on{opacity:1;visibility:visible;transform:none}
 .to-top:hover{background:#4AB3FD;border-color:#4AB3FD}
 .to-top svg{width:22px;height:22px}
+/* ==================== FLUID + SECTION MENU + STEPPERS (BiP trial, 23 Dec 2026) ==================== */
+@media (min-width:960px){
+/* fluid between 960 and 1440: nothing is cut off on small laptops */
+body{width:auto;max-width:1440px;overflow-x:clip}
+header{width:100%}
+.cs-hero,.cs-strip,footer.site-footer{width:100vw;margin-left:calc(50% - 50vw)}
+.sf__inner{width:auto;max-width:1440px}
+.cs-summary{grid-template-columns:minmax(260px,400px) 1fr}
+.cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
+.card__img{height:auto;aspect-ratio:412/287}
+.cs-split--wg{grid-template-columns:1fr 1.6fr;gap:56px}
+.flow--grid .st{flex:1 1 0;width:auto}
+.flow--grid .st img{width:100%;height:auto;aspect-ratio:170/302}
+.cs-split{gap:56px}
+.cs-impact .big{font-size:clamp(84px,9.2vw,132px)}
+}
+/* idea headings: topic sits next to the number */
+.cs-num em{font-style:normal;font-weight:600;font-size:15px;color:var(--muted);margin-left:12px;vertical-align:2px}
+.cs-h2--idea{font-size:44px;line-height:50px;text-transform:none;letter-spacing:-1px;max-width:780px;margin:14px 0 22px;text-wrap:balance}
+
+/* section menu: left rail on desktop, bar on top below 1160 */
+.cs-body{position:relative}
+.rail ol{list-style:none}
+.rail a{display:block;color:rgba(255,255,255,.62);transition:color .2s}
+.rail a:hover,.rail a.on{color:#fff}
+.rail a:focus-visible,.stp button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+@media (min-width:1160px){
+.rail{position:absolute;left:72px;top:120px;bottom:120px;width:170px;z-index:4;pointer-events:none}
+.rail ol{position:sticky;top:96px;pointer-events:auto;border-left:1px solid var(--line)}
+.rail a{position:relative;padding:8px 0 8px 18px;font-size:14px;line-height:20px;font-weight:500}
+.rail a.on{font-weight:700}
+.rail a:before{content:"";position:absolute;left:-2px;top:6px;bottom:6px;width:3px;border-radius:3px;background:var(--blue);opacity:0;transition:opacity .2s}
+.rail a.on:before{opacity:1}
+.cs-body .cs-sec{padding-left:290px;padding-right:72px}
+.cs-body .cs-sec>.wrap{padding:0}
+}
+@media (max-width:1159px){
+.rail{position:sticky;top:0;z-index:6;background:rgba(13,16,25,.94);border-bottom:1px solid var(--line)}
+.rail ol{display:flex;gap:22px;overflow-x:auto;padding:0 20px;scrollbar-width:none}
+.rail ol::-webkit-scrollbar{display:none}
+.rail li{flex:none}
+.rail a{padding:14px 0 12px;font-size:14px;line-height:20px;font-weight:600;border-bottom:2px solid transparent}
+.rail a.on{border-color:var(--blue)}
+.cs-body .cs-sec{scroll-margin-top:48px}
+}
+
+/* stepper: one screen at a time, the next ones waiting beside it */
+.stp{display:grid;grid-template-columns:minmax(220px,280px) minmax(0,1fr);gap:56px;margin-top:48px;align-items:start}
+.stp button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+.stp__tabs{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;margin-bottom:-16px}
+.stp .stp__tabs button{padding:9px 18px;border-radius:100px;border:1px solid var(--line);font-size:15px;line-height:22px;font-weight:600;color:rgba(255,255,255,.75);transition:background .2s,border-color .2s}
+.stp .stp__tabs button:hover{border-color:var(--blue)}
+.stp .stp__tabs button[aria-pressed=true]{background:rgba(74,179,253,.14);border-color:var(--blue);color:#fff}
+.stp__side{padding-top:12px}
+.stp__list{list-style:none}
+.stp__list button{display:grid;grid-template-columns:34px 1fr;width:100%;padding:13px 0;border-bottom:1px solid var(--line);font-size:17px;line-height:24px;color:rgba(255,255,255,.62);transition:color .2s}
+.stp .stp__list button{color:rgba(255,255,255,.62);border-bottom:1px solid var(--line)}
+.stp__list b{font-size:14px;font-weight:700}
+.stp .stp__list button:hover{color:#fff}
+.stp .stp__list button[aria-current]{color:#fff;font-weight:700}
+.stp__list button[aria-current] b{color:var(--blue)}
+.stp__nav{display:flex;align-items:center;gap:16px;margin-top:28px;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+.stp .stp__nav button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;transition:border-color .2s,opacity .2s}
+.stp .stp__nav button:hover{border-color:var(--blue)}
+.stp .stp__nav button:disabled{opacity:.3;cursor:default;border-color:var(--line)}
+.stp__nav svg{width:20px;height:20px}
+.stp__stage{overflow:hidden;padding-bottom:40px}
+.stp__track{display:flex;gap:28px;align-items:flex-start;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.stp__track[hidden]{display:none}
+.stp__track>figure{flex:0 0 300px;margin:0;transition:opacity .3s}
+.stp__track>.br{flex-basis:min(620px,88%)}
+.stp__track>.br>img{aspect-ratio:1300/812;object-fit:cover;object-position:top}
+.stp__track .st,.stp__track>.st{width:auto;flex-basis:280px}
+.stp__track>.st img{width:100%;height:auto;aspect-ratio:540/960;border-radius:24px}
+@media (min-width:960px){
+.stp.js .stp__track>figure:not(.on){opacity:.32}
+.stp.js .stp__track>figure:not(.on):hover{opacity:.6}
+.stp.js .stp__track>figure:not(.on) img{cursor:pointer}
+.stp.js figcaption{display:none}
+}
+@media (max-width:959px){
+.cs-h2--idea{font-size:28px!important;line-height:34px!important;letter-spacing:-.5px!important}
+.stp{display:block;margin-top:28px}
+.stp__side{display:none}
+.stp__tabs{flex-wrap:nowrap;overflow-x:auto;margin:0 -20px 22px;padding:0 20px;scrollbar-width:none}
+.stp__tabs button{flex:none}
+.stp__stage{margin:0 -20px;padding:0}
+.stp__track{overflow-x:auto;scroll-snap-type:x mandatory;gap:18px;padding:0 20px 12px;scrollbar-width:none;transform:none!important}
+.stp__track::-webkit-scrollbar,.stp__tabs::-webkit-scrollbar{display:none}
+.stp__track>figure,.stp__track>.st{flex:0 0 min(62%,260px);scroll-snap-align:center}
+.stp__track>.br{flex-basis:86%}
+}
+@media (prefers-reduced-motion:reduce){.stp__track,.stp__track>figure{transition:none}html{scroll-behavior:auto}}
+/* ==================== /FLUID + SECTION MENU + STEPPERS ==================== */
 /* ==================== MOBILE (phones · generated from _work/scripts/mobile/*.css) ==================== */
 @media (max-width:959px){
 /* shell: every page */
@@ -384,29 +478,17 @@ footer.site-footer{width:auto;margin:0}
   </div>
 </section>
 
-<section class="cs-process wrap">
-  <h2>The process</h2>
-  <div class="cs-steps">
-    <a class="cs-step" href="#onboarding"><b>#01</b><h3>Onboarding</h3><p>A short intro, then the check that fits.</p><i>View ↓</i></a>
-    <a class="cs-step" href="#payments"><b>#02</b><h3>Payments</h3><p>A wallet one tap away from the chats.</p><i>View ↓</i></a>
-    <a class="cs-step" href="#digital-assets"><b>#03</b><h3>Digital assets</h3><p>Buying and selling crypto inside a messenger.</p><i>View ↓</i></a>
-    <a class="cs-step" href="#widgets"><b>#04</b><h3>Widgets</h3><p>A shared kit every team could build with.</p><i>View ↓</i></a>
-    <a class="cs-step" href="#status"><b>#05</b><h3>Messaging &amp; Status</h3><p>Chats, replies and 24-hour updates.</p><i>View ↓</i></a>
-    <a class="cs-step" href="#discover"><b>#06</b><h3>Discover</h3><p>Services picked by interest.</p><i>View ↓</i></a>
-    <a class="cs-step" href="#console"><b>#07</b><h3>Developer console</h3><p>Sign-up and docs for businesses on the web.</p><i>View ↓</i></a>
-    <a class="cs-step" href="#system"><b>#08</b><h3>Design system</h3><p>Atomic system, icons and illustration.</p><i>View ↓</i></a>
-  </div>
-</section>
+<div class="cs-strip" style="margin-top:110px" role="img" aria-label="BiP screens side by side: digital asset welcome and asset list, Paycell wallet, Discover home and a chat."></div>
 
-<div class="cs-strip" role="img" aria-label="BiP screens side by side: digital asset welcome and asset list, Paycell wallet, Discover home and a chat."></div>
+<div class="cs-body">
+<nav class="rail" aria-label="Sections"><ol><li><a href="#onboarding">Onboarding</a></li><li><a href="#payments">Payments</a></li><li><a href="#digital-assets">Digital assets</a></li><li><a href="#widgets">Widgets</a></li><li><a href="#status">Messaging &amp; Status</a></li><li><a href="#discover">Discover</a></li><li><a href="#console">Developer console</a></li><li><a href="#system">Design system</a></li></ol></nav>
 
 <!-- #01 -->
 <section class="cs-sec wrap" id="onboarding">
   <div class="cs-split cs-split--rev">
     <div class="cs-txt">
-      <span class="cs-num">#01</span>
-      <h2 class="cs-h2">Onboarding</h2>
-      <h3>Four screens, then you’re in</h3>
+      <span class="cs-num">#01<em>Onboarding</em></span>
+      <h2 class="cs-h2 cs-h2--idea">One path in, branching only where it has to</h2>
       <p>Paycell inside BiP had to work for Turkcell and other operators, for new and existing Paycell users, on Wi-Fi and on mobile data. The flow became one path that branches only where it has to: a short intro, the phone number, then the check that fits each user.</p>
     </div>
     <div class="flow flow--grid"><figure class="st"><img class="zoom" src="assets/cases/bip/f_in1.jpg?v=2" alt="Welcome" loading="lazy"><figcaption>Welcome</figcaption></figure><figure class="st"><img class="zoom" src="assets/cases/bip/f_in2.jpg?v=2" alt="What you can do" loading="lazy"><figcaption>What you can do</figcaption></figure><figure class="st"><img class="zoom" src="assets/cases/bip/f_in3.jpg?v=2" alt="Pay with QR" loading="lazy"><figcaption>Pay with QR</figcaption></figure></div>
@@ -418,9 +500,8 @@ footer.site-footer{width:auto;margin:0}
   <div class="wrap cs-split">
     <div class="phones phones--3"><figure class="ph"><div class="ph__f"><img class="zoom" src="assets/cases/bip/L_more.jpg?v=2" alt="More menu: Paycell next to chats and calls" loading="lazy"></div><figcaption>More menu: Paycell next to chats and calls</figcaption></figure><figure class="ph"><div class="ph__f"><img class="zoom" src="assets/cases/bip/L_pay_closed.jpg?v=2" alt="Paycell home, balances collapsed" loading="lazy"></div><figcaption>Balances collapsed</figcaption></figure><figure class="ph"><div class="ph__f"><img class="zoom" src="assets/cases/bip/pay_home.jpg?v=1" alt="Paycell home with balances expanded, quick actions and offers" loading="lazy"></div><figcaption>Balances expanded, offers below</figcaption></figure></div>
     <div class="cs-txt">
-      <span class="cs-num">#02</span>
-      <h2 class="cs-h2">Payments</h2>
-      <h3>A wallet inside a messenger</h3>
+      <span class="cs-num">#02<em>Payments</em></span>
+      <h2 class="cs-h2 cs-h2--idea">A wallet one tap away from the chats</h2>
       <p>Paycell lives in BiP’s More menu, next to calls, contacts and settings, so it’s one tap away without crowding the chat tabs.</p>
       <p>The Paycell home leads with the balance and the three most common actions: top up, pay by QR and send money. Tapping the balance opens an accordion that splits it into card balance and credit limit, so the detail is there when people want it and out of the way when they don’t. Bills, gift cards and offers sit below.</p>
     </div>
@@ -429,34 +510,27 @@ footer.site-footer{width:auto;margin:0}
 
 <!-- #03 -->
 <section class="cs-sec wrap" id="digital-assets">
-  <span class="cs-num">#03</span>
-  <h2 class="cs-h2">Digital assets</h2>
+  <span class="cs-num">#03<em>Digital assets</em></span>
+  <h2 class="cs-h2 cs-h2--idea">Crypto built on the wallet people already knew</h2>
   <div class="cs-txt">
-    <h3>Crypto that feels like the rest of BiP</h3>
     <p>Digital Assets lets BiP users buy, sell and hold crypto, with Colendi running the exchange behind it. Most people opening it had never bought crypto, so the screens borrow what they already knew from Paycell: the same balance card, the same four round actions (buy, sell, add money, withdraw) and the same bottom sheets.</p>
     <p>Four intro screens with 3D icons explain the product before sign-up. Buying is three steps in a bottom sheet over the wallet: pick an asset, enter an amount or tap 25 / 50 / 75 / 100% of the balance, check the summary. Identity checks, withdrawals and a searchable FAQ follow the same pattern.</p>
   </div>
 
-  <h4 class="cs-sub">Intro</h4>
-  <div class="phones phones--4"><figure class="ph"><div class="ph__f"><img class="zoom" src="assets/cases/bip/da_intro1.jpg?v=1" alt="Welcome to Digital Assets" loading="lazy"></div><figcaption>Welcome</figcaption></figure><figure class="ph"><div class="ph__f"><img class="zoom" src="assets/cases/bip/da_intro2.jpg?v=1" alt="Easy to understand" loading="lazy"></div><figcaption>Easy to understand</figcaption></figure><figure class="ph"><div class="ph__f"><img class="zoom" src="assets/cases/bip/da_intro3.jpg?v=1" alt="Fast and accessible" loading="lazy"></div><figcaption>Fast and accessible</figcaption></figure><figure class="ph"><div class="ph__f"><img class="zoom" src="assets/cases/bip/da_intro4.jpg?v=1" alt="Get started" loading="lazy"></div><figcaption>Get started</figcaption></figure></div>
-
-  <h4 class="cs-sub">Buy in three steps</h4>
-  <div class="phones phones--4 phones--flow"><figure class="ph"><div class="ph__f"><img class="zoom" src="assets/cases/bip/da_pick.jpg?v=1" alt="Pick an asset" loading="lazy"></div><figcaption>Pick an asset</figcaption></figure><figure class="ph"><div class="ph__f"><img class="zoom" src="assets/cases/bip/da_amount.jpg?v=1" alt="Enter an amount or a share of the balance" loading="lazy"></div><figcaption>Amount, or 25–100% of the balance</figcaption></figure><figure class="ph"><div class="ph__f"><img class="zoom" src="assets/cases/bip/da_summary.jpg?v=1" alt="Order summary" loading="lazy"></div><figcaption>Summary</figcaption></figure><figure class="ph"><div class="ph__f"><img class="zoom" src="assets/cases/bip/da_done.jpg?v=1" alt="Purchase complete" loading="lazy"></div><figcaption>Done</figcaption></figure></div>
-
-  <h4 class="cs-sub">Wallet, portfolio and history</h4>
-  <div class="phones phones--4"><figure class="ph"><div class="ph__f"><img class="zoom" src="assets/cases/bip/da_welcome.jpg?v=1" alt="Welcome card and market prices" loading="lazy"></div><figcaption>Before sign-up: market prices</figcaption></figure><figure class="ph"><div class="ph__f"><img class="zoom" src="assets/cases/bip/da_wallet.jpg?v=1" alt="Wallet home" loading="lazy"></div><figcaption>Wallet home</figcaption></figure><figure class="ph"><div class="ph__f"><img class="zoom" src="assets/cases/bip/da_portfolio.jpg?v=1" alt="Portfolio" loading="lazy"></div><figcaption>Portfolio</figcaption></figure><figure class="ph"><div class="ph__f"><img class="zoom" src="assets/cases/bip/da_history.jpg?v=1" alt="Transaction history" loading="lazy"></div><figcaption>Transaction history</figcaption></figure></div>
-
-  <h4 class="cs-sub">Identity check, withdrawals and help</h4>
-  <div class="phones phones--5"><figure class="ph"><div class="ph__f"><img class="zoom" src="assets/cases/bip/da_kyc1.jpg?v=1" alt="What the ID check needs" loading="lazy"></div><figcaption>What the ID check needs</figcaption></figure><figure class="ph"><div class="ph__f"><img class="zoom" src="assets/cases/bip/da_kyc2.jpg?v=1" alt="Photo with ID" loading="lazy"></div><figcaption>Photo with ID</figcaption></figure><figure class="ph"><div class="ph__f"><img class="zoom" src="assets/cases/bip/da_kyc3.jpg?v=1" alt="ID received" loading="lazy"></div><figcaption>Received</figcaption></figure><figure class="ph"><div class="ph__f"><img class="zoom" src="assets/cases/bip/da_cash1.jpg?v=1" alt="Withdraw to IBAN" loading="lazy"></div><figcaption>Withdraw to IBAN</figcaption></figure><figure class="ph"><div class="ph__f"><img class="zoom" src="assets/cases/bip/da_faq.jpg?v=1" alt="Searchable FAQ" loading="lazy"></div><figcaption>Searchable FAQ</figcaption></figure></div>
+  <div class="stp"><div class="stp__stage">
+    <div class="stp__track" data-group="Intro"><figure class="ph"><div class="ph__f"><img class="zoom" src="assets/cases/bip/da_intro1.jpg?v=1" alt="Welcome to Digital Assets" loading="lazy"></div><figcaption>Welcome</figcaption></figure><figure class="ph"><div class="ph__f"><img class="zoom" src="assets/cases/bip/da_intro2.jpg?v=1" alt="Easy to understand" loading="lazy"></div><figcaption>Easy to understand</figcaption></figure><figure class="ph"><div class="ph__f"><img class="zoom" src="assets/cases/bip/da_intro3.jpg?v=1" alt="Fast and accessible" loading="lazy"></div><figcaption>Fast and accessible</figcaption></figure><figure class="ph"><div class="ph__f"><img class="zoom" src="assets/cases/bip/da_intro4.jpg?v=1" alt="Get started" loading="lazy"></div><figcaption>Get started</figcaption></figure></div>
+    <div class="stp__track" data-group="Buy in three steps"><figure class="ph"><div class="ph__f"><img class="zoom" src="assets/cases/bip/da_pick.jpg?v=1" alt="Pick an asset" loading="lazy"></div><figcaption>Pick an asset</figcaption></figure><figure class="ph"><div class="ph__f"><img class="zoom" src="assets/cases/bip/da_amount.jpg?v=1" alt="Enter an amount or a share of the balance" loading="lazy"></div><figcaption>Amount, or 25–100% of the balance</figcaption></figure><figure class="ph"><div class="ph__f"><img class="zoom" src="assets/cases/bip/da_summary.jpg?v=1" alt="Order summary" loading="lazy"></div><figcaption>Summary</figcaption></figure><figure class="ph"><div class="ph__f"><img class="zoom" src="assets/cases/bip/da_done.jpg?v=1" alt="Purchase complete" loading="lazy"></div><figcaption>Done</figcaption></figure></div>
+    <div class="stp__track" data-group="Wallet and history"><figure class="ph"><div class="ph__f"><img class="zoom" src="assets/cases/bip/da_welcome.jpg?v=1" alt="Welcome card and market prices" loading="lazy"></div><figcaption>Before sign-up: market prices</figcaption></figure><figure class="ph"><div class="ph__f"><img class="zoom" src="assets/cases/bip/da_wallet.jpg?v=1" alt="Wallet home" loading="lazy"></div><figcaption>Wallet home</figcaption></figure><figure class="ph"><div class="ph__f"><img class="zoom" src="assets/cases/bip/da_portfolio.jpg?v=1" alt="Portfolio" loading="lazy"></div><figcaption>Portfolio</figcaption></figure><figure class="ph"><div class="ph__f"><img class="zoom" src="assets/cases/bip/da_history.jpg?v=1" alt="Transaction history" loading="lazy"></div><figcaption>Transaction history</figcaption></figure></div>
+    <div class="stp__track" data-group="ID check and help"><figure class="ph"><div class="ph__f"><img class="zoom" src="assets/cases/bip/da_kyc1.jpg?v=1" alt="What the ID check needs" loading="lazy"></div><figcaption>What the ID check needs</figcaption></figure><figure class="ph"><div class="ph__f"><img class="zoom" src="assets/cases/bip/da_kyc2.jpg?v=1" alt="Photo with ID" loading="lazy"></div><figcaption>Photo with ID</figcaption></figure><figure class="ph"><div class="ph__f"><img class="zoom" src="assets/cases/bip/da_kyc3.jpg?v=1" alt="ID received" loading="lazy"></div><figcaption>Received</figcaption></figure><figure class="ph"><div class="ph__f"><img class="zoom" src="assets/cases/bip/da_cash1.jpg?v=1" alt="Withdraw to IBAN" loading="lazy"></div><figcaption>Withdraw to IBAN</figcaption></figure><figure class="ph"><div class="ph__f"><img class="zoom" src="assets/cases/bip/da_faq.jpg?v=1" alt="Searchable FAQ" loading="lazy"></div><figcaption>Searchable FAQ</figcaption></figure></div>
+  </div></div>
 </section>
 
 <!-- #04 -->
 <section class="cs-sec cs-sec--alt" id="widgets">
   <div class="wrap cs-split cs-split--wg">
     <div class="cs-txt">
-      <span class="cs-num">#04</span>
-      <h2 class="cs-h2">Widgets</h2>
-      <h3>A kit of widgets for every team</h3>
+      <span class="cs-num">#04<em>Widgets</em></span>
+      <h2 class="cs-h2 cs-h2--idea">One widget kit, so every team’s service looks like BiP</h2>
       <p>Services inside BiP were built by many teams, so we kept a shared kit of widgets on top of the design system: service rows with ratings and follow buttons, file cards, a weather card, campaign banners, a category grid for Discover, alerts for every state, a calendar, navigation and breadcrumbs, member lists, forms and buttons.</p>
       <p>Every widget comes in BiP’s blue with the same radius, spacing and type, so a new service could be put together from parts that already matched the rest of the app.</p>
     </div>
@@ -469,22 +543,22 @@ footer.site-footer{width:auto;margin:0}
   <div class="cs-split cs-split--chat">
     <figure class="ph"><div class="ph__f"><img class="zoom" src="assets/cases/bip/msg_chat.jpg?v=1" alt="A BiP chat with replies and quoted messages" loading="lazy"></div><figcaption>Chat with quoted replies</figcaption></figure>
     <div class="cs-txt">
-      <span class="cs-num">#05</span>
-      <h2 class="cs-h2">Messaging &amp; Status</h2>
-      <h3>The reason people open the app</h3>
+      <span class="cs-num">#05<em>Messaging &amp; Status</em></span>
+      <h2 class="cs-h2 cs-h2--idea">Chats stay clean, and status replies land in the chat</h2>
       <p>Chats stay clean: bubbles, quoted replies and read receipts, with calls one tap away in the header. Status lets people share a photo, video or text for 24 hours, add text, stickers and drawings, see who viewed it, and reply so the answer lands in the chat.</p>
     </div>
   </div>
-  <h4 class="cs-sub">Sharing a status</h4>
-  <div class="flow"><figure class="st"><img class="zoom" src="assets/cases/bip/f_s1.jpg?v=2" alt="Status list" loading="lazy"><figcaption>Status list</figcaption></figure><span class="ar" aria-hidden="true">→</span><figure class="st"><img class="zoom" src="assets/cases/bip/f_s2.jpg?v=2" alt="Camera" loading="lazy"><figcaption>Camera</figcaption></figure><span class="ar" aria-hidden="true">→</span><figure class="st"><img class="zoom" src="assets/cases/bip/f_s3.jpg?v=2" alt="Add text" loading="lazy"><figcaption>Add text</figcaption></figure><span class="ar" aria-hidden="true">→</span><figure class="st"><img class="zoom" src="assets/cases/bip/f_s4.jpg?v=2" alt="Stickers" loading="lazy"><figcaption>Stickers</figcaption></figure><span class="ar" aria-hidden="true">→</span><figure class="st"><img class="zoom" src="assets/cases/bip/f_s5.jpg?v=2" alt="Drawing" loading="lazy"><figcaption>Drawing</figcaption></figure><span class="ar" aria-hidden="true">→</span><figure class="st"><img class="zoom" src="assets/cases/bip/f_s6.jpg?v=2" alt="Text status" loading="lazy"><figcaption>Text status</figcaption></figure></div>
+  <h4 class="cs-sub" style="margin-bottom:-20px">Sharing a status</h4>
+  <div class="stp"><div class="stp__stage">
+    <div class="stp__track"><figure class="st"><img class="zoom" src="assets/cases/bip/f_s1.jpg?v=2" alt="Status list" loading="lazy"><figcaption>Status list</figcaption></figure><figure class="st"><img class="zoom" src="assets/cases/bip/f_s2.jpg?v=2" alt="Camera" loading="lazy"><figcaption>Camera</figcaption></figure><figure class="st"><img class="zoom" src="assets/cases/bip/f_s3.jpg?v=2" alt="Add text" loading="lazy"><figcaption>Add text</figcaption></figure><figure class="st"><img class="zoom" src="assets/cases/bip/f_s4.jpg?v=2" alt="Stickers" loading="lazy"><figcaption>Stickers</figcaption></figure><figure class="st"><img class="zoom" src="assets/cases/bip/f_s5.jpg?v=2" alt="Drawing" loading="lazy"><figcaption>Drawing</figcaption></figure><figure class="st"><img class="zoom" src="assets/cases/bip/f_s6.jpg?v=2" alt="Text status" loading="lazy"><figcaption>Text status</figcaption></figure></div>
+  </div></div>
 </section>
 
 <!-- #06 -->
 <section class="cs-sec cs-sec--alt wrap" id="discover">
-  <span class="cs-num">#06</span>
-  <h2 class="cs-h2">Discover</h2>
+  <span class="cs-num">#06<em>Discover</em></span>
+  <h2 class="cs-h2 cs-h2--idea">Pick three interests and the home fills with services</h2>
   <div class="cs-txt">
-    <h3>Services inside BiP</h3>
     <p>Discover brings news and third-party services into the app. New users pick at least three interests, the home fills with matching services, and every service has its own page to follow, rate and review.</p>
   </div>
   <h4 class="cs-sub">Pick, browse, follow</h4>
@@ -493,25 +567,15 @@ footer.site-footer{width:auto;margin:0}
 
 <!-- #07 -->
 <section class="cs-sec wrap" id="console">
-  <span class="cs-num">#07</span>
-  <h2 class="cs-h2">Developer console</h2>
+  <span class="cs-num">#07<em>Developer console</em></span>
+  <h2 class="cs-h2 cs-h2--idea">One choice, one form, one code: a business is in</h2>
   <div class="cs-txt">
-    <h3>BiP for businesses, on the web</h3>
     <p>Companies and developers use BiP’s web console to reach customers through the app. Sign-up starts with one choice, individual or corporate, then a single form that asks only what that account needs: country, contact details and what they plan to use BiP for. A six-digit code confirms the account. The developer site sits next to it with documentation for payments, messaging and business apps.</p>
+    <p>The documentation home groups the APIs by what a business wants to do: take payments in an app, talk to customers, manage messages and build business apps, each with a short card and its own page.</p>
   </div>
-  <div class="browsers">
-    <figure class="br"><div class="br__bar"><i></i><i></i><i></i></div><img class="zoom" src="assets/cases/bip/web_login.jpg?v=1" alt="Console sign-in" loading="lazy"><figcaption>Sign in</figcaption></figure>
-    <figure class="br"><div class="br__bar"><i></i><i></i><i></i></div><img class="zoom" src="assets/cases/bip/web_type.jpg?v=1" alt="Choose individual or corporate account" loading="lazy"><figcaption>Individual or corporate</figcaption></figure>
-    <figure class="br"><div class="br__bar"><i></i><i></i><i></i></div><img class="zoom" src="assets/cases/bip/web_purpose.jpg?v=1" alt="Sign-up form with purpose of use" loading="lazy"><figcaption>One form, with purpose of use</figcaption></figure>
-    <figure class="br"><div class="br__bar"><i></i><i></i><i></i></div><img class="zoom" src="assets/cases/bip/web_code.jpg?v=1" alt="Six-digit confirmation code" loading="lazy"><figcaption>Confirm with a code</figcaption></figure>
-  </div>
-  <div class="cs-split cs-split--docs">
-    <div class="cs-txt">
-      <h4 class="cs-sub" style="margin-top:0">Developer site</h4>
-      <p>The documentation home groups the APIs by what a business wants to do: take payments in an app, talk to customers, manage messages and build business apps, each with a short card and its own page.</p>
-    </div>
-    <figure class="br"><div class="br__bar"><i></i><i></i><i></i></div><img class="zoom" src="assets/cases/bip/web_docs.jpg?v=1" alt="BiP developer site, Documents page" loading="lazy"><figcaption>Documentation home</figcaption></figure>
-  </div>
+  <div class="stp"><div class="stp__stage">
+    <div class="stp__track"><figure class="br"><div class="br__bar"><i></i><i></i><i></i></div><img class="zoom" src="assets/cases/bip/web_login.jpg?v=1" alt="Console sign-in" loading="lazy"><figcaption>Sign in</figcaption></figure><figure class="br"><div class="br__bar"><i></i><i></i><i></i></div><img class="zoom" src="assets/cases/bip/web_type.jpg?v=1" alt="Choose individual or corporate account" loading="lazy"><figcaption>Individual or corporate</figcaption></figure><figure class="br"><div class="br__bar"><i></i><i></i><i></i></div><img class="zoom" src="assets/cases/bip/web_purpose.jpg?v=1" alt="Sign-up form with purpose of use" loading="lazy"><figcaption>One form, with purpose of use</figcaption></figure><figure class="br"><div class="br__bar"><i></i><i></i><i></i></div><img class="zoom" src="assets/cases/bip/web_code.jpg?v=1" alt="Six-digit confirmation code" loading="lazy"><figcaption>Confirm with a code</figcaption></figure><figure class="br"><div class="br__bar"><i></i><i></i><i></i></div><img class="zoom" src="assets/cases/bip/web_docs.jpg?v=1" alt="BiP developer site, Documents page" loading="lazy"><figcaption>Documentation home</figcaption></figure></div>
+  </div></div>
 </section>
 
 <!-- #08 -->
@@ -519,9 +583,8 @@ footer.site-footer{width:auto;margin:0}
   <div class="wrap">
     <div class="cs-split cs-split--rev">
       <div class="cs-txt">
-        <span class="cs-num">#08</span>
-        <h2 class="cs-h2">Design system</h2>
-        <h3>An atomic design system, one icon language</h3>
+        <span class="cs-num">#08<em>Design system</em></span>
+        <h2 class="cs-h2 cs-h2--idea">One icon language and one blue for every team</h2>
         <p>As BiP grew, the team created an atomic design system: shared atoms such as colours, type and icons, built up into components and full screens, so every team could ship features that look like one app. I worked on it and drew icons for it. The icon set uses one stroke weight, rounded ends and the same corner radius across messaging, calls, media editing and payments.</p>
       </div>
       <div class="cs-icons"><img class="zoom" src="assets/cases/bip/icons_crop.png" alt="BiP icon set" loading="lazy"></div>
@@ -536,6 +599,8 @@ footer.site-footer{width:auto;margin:0}
     <div class="tiles"><figure class="tl"><img class="zoom" src="assets/cases/bip/t_ln1.jpg?v=2" alt="Discover line illustration" loading="lazy"></figure><figure class="tl"><img class="zoom" src="assets/cases/bip/t_ln2.jpg?v=2" alt="Discover line illustration" loading="lazy"></figure><figure class="tl"><img class="zoom" src="assets/cases/bip/t_ln3.jpg?v=2" alt="Discover line illustration" loading="lazy"></figure><figure class="tl"><img class="zoom" src="assets/cases/bip/t_ln4.jpg?v=2" alt="Discover line illustration" loading="lazy"></figure></div>
   </div>
 </section>
+
+</div>
 
 <!-- impact -->
 <section class="cs-impact wrap">
@@ -586,6 +651,42 @@ footer.site-footer{width:auto;margin:0}
 document.querySelectorAll('img.zoom').forEach(el=>el.addEventListener('click',()=>{i.src=el.dataset.full||el.src;b.classList.add('on')}));
 b.addEventListener('click',()=>b.classList.remove('on'));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')b.classList.remove('on')});})();
+</script>
+
+<script>
+/* steppers: list, arrows and tabs are built from the figures' captions */
+(function(){
+const pad=n=>String(n).padStart(2,'0'), arrow=d=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>';
+document.querySelectorAll('.stp').forEach(el=>{
+  const tracks=[...el.querySelectorAll('.stp__track')];let g=0,i=0;
+  const mk=(t,c)=>{const e=document.createElement(t);e.className=c;return e};
+  const side=mk('div','stp__side'),list=mk('ol','stp__list'),nav=mk('div','stp__nav'),tabs=mk('div','stp__tabs');
+  nav.innerHTML='<button type="button" aria-label="Previous screen">'+arrow('M19 12H5M11 6l-6 6 6 6')+'</button><span aria-live="polite"></span><button type="button" aria-label="Next screen">'+arrow('M5 12h14M13 6l6 6-6 6')+'</button>';
+  const [prev,next]=nav.querySelectorAll('button'),count=nav.querySelector('span');
+  side.append(list,nav);el.prepend(side);
+  if(tracks.length>1){tracks.forEach((t,n)=>{const b=mk('button','');b.type='button';b.textContent=t.dataset.group;b.onclick=()=>{g=n;build()};tabs.append(b)});el.prepend(tabs)}
+  const figs=()=>[...tracks[g].children];
+  function show(n){const f=figs();i=Math.max(0,Math.min(n,f.length-1));
+    f.forEach((x,k)=>x.classList.toggle('on',k===i));
+    [...list.children].forEach((li,k)=>{const b=li.firstChild;k===i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current')});
+    count.textContent=pad(i+1)+' / '+pad(f.length);prev.disabled=!i;next.disabled=i===f.length-1;
+    tracks[g].style.transform='translateX('+-(f[i].offsetLeft-f[0].offsetLeft)+'px)'}
+  function build(){tracks.forEach((t,n)=>t.hidden=n!==g);[...tabs.children].forEach((b,n)=>b.setAttribute('aria-pressed',n===g));
+    list.replaceChildren(...figs().map((f,k)=>{const li=document.createElement('li'),b=mk('button','');b.type='button';const n=document.createElement('b');n.textContent=pad(k+1);b.append(n,f.querySelector('figcaption').textContent);b.onclick=()=>show(k);li.append(b);return li}));
+    tracks[g].scrollLeft=0;show(0)}
+  prev.onclick=()=>show(i-1);next.onclick=()=>show(i+1);
+  /* a dimmed neighbour is a shortcut to that step, not a zoom */
+  el.querySelector('.stp__stage').addEventListener('click',e=>{const f=e.target.closest('figure');if(!f||f.classList.contains('on')||innerWidth<960)return;e.stopPropagation();show(figs().indexOf(f))},true);
+  addEventListener('resize',()=>show(i));
+  el.classList.add('js');build();
+});
+/* section menu: highlight the section being read */
+const links=[...document.querySelectorAll('.rail a')],secs=links.map(a=>document.querySelector(a.getAttribute('href'))),ol=document.querySelector('.rail ol');let cur=-1;
+function spy(){let n=0;secs.forEach((s,k)=>{if(s.getBoundingClientRect().top<innerHeight*.35)n=k});if(n===cur)return;cur=n;
+  links.forEach((a,k)=>{a.classList.toggle('on',k===n);k===n?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')});
+  if(ol.scrollWidth>ol.clientWidth)ol.scrollTo({left:links[n].offsetLeft-20,behavior:'smooth'})}
+addEventListener('scroll',spy,{passive:true});addEventListener('resize',spy);spy();
+})();
 </script>
 
 <footer class="site-footer" id="contact">
