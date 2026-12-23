@@ -248,6 +248,39 @@ footer.site-footer .sf__cta:hover{border-color:#4AB3FD}
 .to-top.on{opacity:1;visibility:visible;transform:none}
 .to-top:hover{background:#4AB3FD;border-color:#4AB3FD}
 .to-top svg{width:22px;height:22px}
+/* ==================== FLUID (home, case list, videos · 23 Dec 2026) ==================== */
+@media (min-width:960px){
+/* nothing is cut off between 960 and 1440 */
+body{width:auto;max-width:1440px;overflow-x:clip}
+header{width:100%}
+.hero,.cshero,footer.site-footer{width:100vw;min-width:0;margin-left:calc(50% - 50vw)}
+.hero{height:max(720px,62.5vw)}
+.sf__inner{width:auto;max-width:1440px}
+.reel__viewport{width:auto;margin-right:111px}
+.intro .wrap{grid-template-columns:minmax(0,518fr) minmax(0,648fr);gap:clamp(56px,9vw,130px)}
+.cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
+.card__img{height:auto;aspect-ratio:412/287}
+.how{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.cards--2{grid-template-columns:repeat(2,minmax(0,553px));padding:0 72px}
+.cards--2 .card__img{height:auto;aspect-ratio:553/385}
+.vgrid{width:auto;max-width:1140px}
+}
+@media (min-width:960px) and (max-width:1439px){
+.hero__role{font-size:22px}
+.hero__pitch{font-size:20px;line-height:30px}
+.hero__loc{font-size:18px}
+}
+@media (min-width:960px) and (max-width:1159px){
+.hero{background-position:left center}
+.hero__pitch{max-width:340px;line-height:26px}
+.hero h1{font-size:52px;line-height:60px}
+.how{grid-template-columns:repeat(2,minmax(0,1fr))}
+.how__item{min-height:0}
+.pr{gap:24px}
+.pr__step{flex-direction:column;padding:14px}
+.brands{gap:40px}
+}
+/* ==================== /FLUID ==================== */
 /* ==================== MOBILE (phones · generated from _work/scripts/mobile/*.css) ==================== */
 @media (max-width:959px){
 /* shell: every page */

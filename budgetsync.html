@@ -256,6 +256,146 @@ footer.site-footer .sf__cta:hover{border-color:#4AB3FD}
 .commits li{padding:10px 14px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--glass-line)}
 .commits code{font:500 14px/20px ui-monospace,SFMono-Regular,Menlo,monospace;color:#CDBFFF}
 .commits li:before{content:"● ";color:#7CDB9A;font-size:10px;vertical-align:middle}
+/* ==================== FLUID + SECTION MENU + STEPPERS (all case pages, 23 Dec 2026) ==================== */
+@media (min-width:960px){
+/* fluid between 960 and 1440: nothing is cut off on small laptops */
+body{width:auto;max-width:1440px;overflow-x:clip}
+header{width:100%}
+.cs-hero,.cs-strip,footer.site-footer{width:100vw;margin-left:calc(50% - 50vw)}
+.sf__inner{width:auto;max-width:1440px}
+.cs-summary{grid-template-columns:minmax(260px,400px) 1fr}
+.cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
+.card__img{height:auto;aspect-ratio:412/287}
+.cs-split--wg{grid-template-columns:1fr 1.6fr;gap:56px}
+.flow--grid .st{flex:1 1 0;width:auto}
+.flow--grid .st img{width:100%;height:auto;aspect-ratio:170/302}
+.cs-split{gap:56px}
+.cs-impact .big{font-size:clamp(84px,9.2vw,132px)}
+.mp-hero{width:100vw;margin-left:calc(50% - 50vw)}
+.mp-hero__in{width:auto;max-width:1440px}
+.cs-split--wheel{grid-template-columns:1fr minmax(0,380px)}
+.cs-split--proto{grid-template-columns:1fr 320px;gap:72px}
+.cs-split--site{grid-template-columns:1fr 1.35fr;gap:56px}
+.cs-split--icon{gap:56px}
+#planner .cs-split{grid-template-columns:1.45fr 1fr;gap:48px}
+#planner .phones{gap:18px}
+.people{gap:18px}
+.people figcaption{padding:20px 20px 24px}
+}
+@media (min-width:960px) and (max-width:1439px){
+.mp-hero{height:760px}
+.mp-hero__phones{transform:scale(.84);transform-origin:right top}
+.mp-hero h2{font-size:62px;line-height:68px}
+.mp-hero__txt{max-width:520px}
+.people{grid-template-columns:repeat(2,1fr)}
+.people figure{display:grid;grid-template-columns:150px 1fr;align-items:center;background:var(--glass)}
+.people img{height:100%;object-fit:cover}
+.phones--3{gap:22px}
+}
+@media (min-width:960px) and (max-width:1159px){
+.mp-hero{height:640px}
+.mp-hero__phones{transform:scale(.68)}
+.mp-hero h2{font-size:50px;line-height:56px}
+.mp-hero__txt{max-width:400px}
+}
+.board img,.br>img,.wg-kit img,.cs-icons img,.personas img,.scrollshot img{height:auto}
+/* idea headings: topic sits next to the number */
+.cs-num em{font-style:normal;font-weight:600;font-size:15px;color:var(--muted);margin-left:12px;vertical-align:2px}
+.cs-h2--idea{font-size:44px;line-height:50px;text-transform:none;letter-spacing:-1px;max-width:780px;margin:14px 0 22px;text-wrap:balance}
+
+/* section menu: left rail on desktop, bar on top below 1160 */
+.cs-body{position:relative}
+.rail ol{list-style:none}
+.rail a{display:block;color:rgba(255,255,255,.62);transition:color .2s}
+.rail a:hover,.rail a.on{color:#fff}
+.rail a:focus-visible,.stp button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+@media (min-width:1160px){
+.rail{position:absolute;left:72px;top:120px;bottom:120px;width:170px;z-index:4;pointer-events:none}
+.rail ol{position:sticky;top:96px;pointer-events:auto;border-left:1px solid var(--line)}
+.rail a{position:relative;padding:8px 0 8px 18px;font-size:14px;line-height:20px;font-weight:500}
+.rail a.on{font-weight:700}
+.rail a:before{content:"";position:absolute;left:-2px;top:6px;bottom:6px;width:3px;border-radius:3px;background:var(--blue);opacity:0;transition:opacity .2s}
+.rail a.on:before{opacity:1}
+.cs-body .cs-sec{padding-left:290px;padding-right:72px}
+.cs-body .cs-sec>.wrap{padding:0}
+}
+@media (max-width:1159px){
+.rail{position:sticky;top:0;z-index:6;background:rgba(13,16,25,.94);border-bottom:1px solid var(--line)}
+.rail ol{display:flex;gap:22px;overflow-x:auto;padding:0 20px;scrollbar-width:none}
+.rail ol::-webkit-scrollbar{display:none}
+.rail li{flex:none}
+.rail a{padding:14px 0 12px;font-size:14px;line-height:20px;font-weight:600;border-bottom:2px solid transparent}
+.rail a.on{border-color:var(--blue)}
+.cs-body .cs-sec{scroll-margin-top:48px}
+}
+
+/* stepper: one screen at a time, the next ones waiting beside it */
+.stp{display:grid;grid-template-columns:minmax(220px,280px) minmax(0,1fr);gap:56px;margin-top:48px;align-items:start}
+.stp button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+.stp__tabs{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;margin-bottom:-16px}
+.stp .stp__tabs button{padding:9px 18px;border-radius:100px;border:1px solid var(--line);font-size:15px;line-height:22px;font-weight:600;color:rgba(255,255,255,.75);transition:background .2s,border-color .2s}
+.stp .stp__tabs button:hover{border-color:var(--blue)}
+.stp .stp__tabs button[aria-pressed=true]{background:rgba(74,179,253,.14);border-color:var(--blue);color:#fff}
+.stp__side{padding-top:12px}
+.stp__list{list-style:none}
+.stp__list button{display:grid;grid-template-columns:34px 1fr;width:100%;padding:13px 0;border-bottom:1px solid var(--line);font-size:17px;line-height:24px;color:rgba(255,255,255,.62);transition:color .2s}
+.stp .stp__list button{color:rgba(255,255,255,.62);border-bottom:1px solid var(--line)}
+.stp__list b{font-size:14px;font-weight:700}
+.stp .stp__list button:hover{color:#fff}
+.stp .stp__list button[aria-current]{color:#fff;font-weight:700}
+.stp__list button[aria-current] b{color:var(--blue)}
+.stp__nav{display:flex;align-items:center;gap:16px;margin-top:28px;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+.stp .stp__nav button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;transition:border-color .2s,opacity .2s}
+.stp .stp__nav button:hover{border-color:var(--blue)}
+.stp .stp__nav button:disabled{opacity:.3;cursor:default;border-color:var(--line)}
+.stp__nav svg{width:20px;height:20px}
+.stp__stage{overflow:hidden;padding-bottom:40px}
+.stp__track{display:flex;gap:28px;align-items:flex-start;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.stp__track[hidden]{display:none}
+.stp__track>figure{flex:0 0 300px;margin:0;transition:opacity .3s}
+.stp__track>.br{flex-basis:min(620px,88%)}
+.stp__track>.br>img{aspect-ratio:1300/812;object-fit:cover;object-position:top}
+.stp__track .st,.stp__track>.st{width:auto;flex-basis:280px}
+.stp__track>.st img{width:100%;height:auto;aspect-ratio:540/960;border-radius:24px}
+@media (min-width:960px){
+.stp.js .stp__track>figure:not(.on){opacity:.32}
+.stp.js .stp__track>figure:not(.on):hover{opacity:.6}
+.stp.js .stp__track>figure:not(.on) img{cursor:pointer}
+.stp.js figcaption{display:none}
+}
+@media (max-width:959px){
+.cs-h2--idea{font-size:28px!important;line-height:34px!important;letter-spacing:-.5px!important}
+.stp{display:block;margin-top:28px}
+.stp__side{display:none}
+.stp__tabs{flex-wrap:nowrap;overflow-x:auto;margin:0 -20px 22px;padding:0 20px;scrollbar-width:none}
+.stp__tabs button{flex:none}
+.stp__stage{margin:0 -20px;padding:0}
+.stp__track{overflow-x:auto;scroll-snap-type:x mandatory;gap:18px;padding:0 20px 12px;scrollbar-width:none;transform:none!important}
+.stp__track::-webkit-scrollbar,.stp__tabs::-webkit-scrollbar{display:none}
+.stp__track>figure,.stp__track>.st{flex:0 0 min(62%,260px);scroll-snap-align:center}
+.stp__track>.br{flex-basis:86%}
+}
+/* wide stepper: detailed desktop screens and boards keep the full column */
+.bd{margin:0}
+.bd .board{margin-top:0}
+.bd figcaption{font-size:13px;line-height:18px;color:rgba(255,255,255,.7);margin-top:10px;text-align:center}
+@media (min-width:960px){
+.stp--wide{grid-template-columns:minmax(0,1fr);gap:28px}
+.stp--wide .stp__side{display:flex;justify-content:space-between;align-items:flex-start;gap:32px;padding:0}
+.stp--wide .stp__list{display:flex;flex-wrap:wrap;gap:8px 26px}
+.stp.stp--wide .stp__list button{display:flex;gap:8px;padding:10px 0;border-bottom:2px solid transparent;font-size:16px}
+.stp.stp--wide .stp__list button[aria-current]{border-color:var(--blue)}
+.stp--wide .stp__nav{margin:0;flex:none}
+.stp--wide .stp__stage{transition:height .35s}
+.stp--wide .stp__track>figure{flex-basis:92%}
+.stp--wide .stp__track>.br>img{height:auto;aspect-ratio:auto}
+}
+@media (max-width:959px){
+.stp__stage{height:auto!important}
+.stp__track>.bd{flex-basis:86%}
+}
+@media (prefers-reduced-motion:reduce){.stp__track,.stp__track>figure{transition:none}html{scroll-behavior:auto}}
+/* ==================== /FLUID + SECTION MENU + STEPPERS ==================== */
 /* ==================== MOBILE (phones · generated from _work/scripts/mobile/*.css) ==================== */
 @media (max-width:959px){
 /* shell: every page */
@@ -443,37 +583,25 @@ footer.site-footer{width:auto;margin:0}
   </div>
 </section>
 
-<section class="cs-process wrap">
-  <h2>The process</h2>
-  <div class="cs-steps">
-    <a class="cs-step" href="#design"><b>#01</b><h3>Figma first</h3><p>Design first, then code.</p><i>View ↓</i></a>
-    <a class="cs-step" href="#home"><b>#02</b><h3>Home</h3><p>What is left, and what was spent.</p><i>View ↓</i></a>
-    <a class="cs-step" href="#add"><b>#03</b><h3>Add an expense</h3><p>Fewer taps, the right defaults.</p><i>View ↓</i></a>
-    <a class="cs-step" href="#insights"><b>#04</b><h3>Insights</h3><p>Donut, year and an honest trend.</p><i>View ↓</i></a>
-    <a class="cs-step" href="#planner"><b>#05</b><h3>Planner</h3><p>Trips and dinners, then settle up.</p><i>View ↓</i></a>
-    <a class="cs-step" href="#household"><b>#06</b><h3>Household &amp; data</h3><p>Invite, export, leave cleanly.</p><i>View ↓</i></a>
-    <a class="cs-step" href="#icon"><b>#07</b><h3>App icon</h3><p>My drawing, in the app’s violet.</p><i>View ↓</i></a>
-    <a class="cs-step" href="#code"><b>#08</b><h3>Built in code</h3><p>Design decisions as commits.</p><i>View ↓</i></a>
-  </div>
-</section>
+<div class="cs-strip" style="margin-top:110px" role="img" aria-label="Seven BudgetSync screens: home, add expense, insights, spending trend, planner, settle up and profile."></div>
 
-<div class="cs-strip" role="img" aria-label="Seven BudgetSync screens: home, add expense, insights, spending trend, planner, settle up and profile."></div>
+<div class="cs-body">
+<nav class="rail" aria-label="Sections"><ol><li><a href="#design">Figma first</a></li><li><a href="#home">Home</a></li><li><a href="#add">Add an expense</a></li><li><a href="#insights">Insights</a></li><li><a href="#planner">Planner</a></li><li><a href="#household">Household &amp; data</a></li><li><a href="#icon">App icon</a></li><li><a href="#code">Built in code</a></li></ol></nav>
 
 <!-- #01 -->
 <section class="cs-sec wrap" id="design">
-  <span class="cs-num">#01</span>
-  <h2 class="cs-h2">Figma first</h2>
+  <span class="cs-num">#01<em>Figma first</em></span>
+  <h2 class="cs-h2 cs-h2--idea">Design first, then code</h2>
   <div class="cs-txt">
-    <h3>Design first, then code</h3>
     <p>Every screen started in Figma before a line of code: a dark interface with a violet header card, category chips with their own colours, and one big number at the top of every screen. The built app keeps that look, and changes only where real use showed a better way.</p>
   </div>
-  <h4 class="cs-sub">Figma designs</h4>
-  <div class="phones phones--4">
-    <figure class="ph"><div class="ph__f"><img class="zoom" src="assets/cases/budgetsync/ref_onb.jpg?v=1" alt="Onboarding" loading="lazy"></div><figcaption>Onboarding</figcaption></figure>
+  <h4 class="cs-sub" style="margin-bottom:-20px">Figma designs</h4>
+  <div class="stp"><div class="stp__stage">
+    <div class="stp__track"><figure class="ph"><div class="ph__f"><img class="zoom" src="assets/cases/budgetsync/ref_onb.jpg?v=1" alt="Onboarding" loading="lazy"></div><figcaption>Onboarding</figcaption></figure>
     <figure class="ph"><div class="ph__f"><img class="zoom" src="assets/cases/budgetsync/ref_home.jpg?v=1" alt="Home" loading="lazy"></div><figcaption>Home</figcaption></figure>
     <figure class="ph"><div class="ph__f"><img class="zoom" src="assets/cases/budgetsync/ref_insights.jpg?v=1" alt="Insights" loading="lazy"></div><figcaption>Insights</figcaption></figure>
-    <figure class="ph"><div class="ph__f"><img class="zoom" src="assets/cases/budgetsync/ref_sync.jpg?v=1" alt="Sync account with invitation code" loading="lazy"></div><figcaption>Invite your partner</figcaption></figure>
-  </div>
+    <figure class="ph"><div class="ph__f"><img class="zoom" src="assets/cases/budgetsync/ref_sync.jpg?v=1" alt="Sync account with invitation code" loading="lazy"></div><figcaption>Invite your partner</figcaption></figure></div>
+  </div></div>
 </section>
 
 <!-- #02 -->
@@ -481,9 +609,8 @@ footer.site-footer{width:auto;margin:0}
   <div class="wrap">
     <div class="cs-split cs-split--two">
       <div class="cs-txt">
-        <span class="cs-num">#02</span>
-        <h2 class="cs-h2">Home</h2>
-        <h3>What is left, and what was spent</h3>
+        <span class="cs-num">#02<em>Home</em></span>
+        <h2 class="cs-h2 cs-h2--idea">What is left, and what was spent</h2>
         <p>Home leads with the one number that matters this month: what is left of the budget. Below it, categories and the latest expenses, with who paid each one.</p>
         <p>Go back a month and the header changes from “left” to “spent”, because a past month has no budget left to claim. Small wording, but it keeps the number honest.</p>
       </div>
@@ -497,43 +624,37 @@ footer.site-footer{width:auto;margin:0}
 
 <!-- #03 -->
 <section class="cs-sec wrap" id="add">
-  <span class="cs-num">#03</span>
-  <h2 class="cs-h2">Add an expense</h2>
+  <span class="cs-num">#03<em>Add an expense</em></span>
+  <h2 class="cs-h2 cs-h2--idea">Fewer taps, the right defaults</h2>
   <div class="cs-txt">
-    <h3>Fewer taps, the right defaults</h3>
     <p>Pick one of 14 categories, type the amount in a panel that sits above the keyboard, and save. Date defaults to today, the payer to you, and the subcategory to “other” so nobody is asked a question they have already answered. The budget and the list update at once, and deleting asks first.</p>
   </div>
-  <h4 class="cs-sub">Category to saved</h4>
-  <div class="phones phones--4 phones--flow">
-    <figure class="ph"><div class="ph__f"><img class="zoom" src="assets/cases/budgetsync/s03.jpg?v=1" alt="Pick a category" loading="lazy"></div><figcaption>14 categories</figcaption></figure>
+  <div class="stp"><div class="stp__stage">
+    <div class="stp__track" data-group="Category to saved"><figure class="ph"><div class="ph__f"><img class="zoom" src="assets/cases/budgetsync/s03.jpg?v=1" alt="Pick a category" loading="lazy"></div><figcaption>14 categories</figcaption></figure>
     <figure class="ph"><div class="ph__f"><img class="zoom" src="assets/cases/budgetsync/s04.jpg?v=1" alt="Amount above the keyboard" loading="lazy"></div><figcaption>Amount above the keyboard</figcaption></figure>
     <figure class="ph"><div class="ph__f"><img class="zoom" src="assets/cases/budgetsync/s05.jpg?v=1" alt="Expense form" loading="lazy"></div><figcaption>Limit, subcategory, date, payer</figcaption></figure>
-    <figure class="ph"><div class="ph__f"><img class="zoom" src="assets/cases/budgetsync/s06.jpg?v=1" alt="Saved" loading="lazy"></div><figcaption>Saved, budget updated</figcaption></figure>
-  </div>
-  <h4 class="cs-sub">Edit and delete</h4>
-  <div class="phones phones--2 phones--narrow2">
-    <figure class="ph"><div class="ph__f"><img class="zoom" src="assets/cases/budgetsync/s07.jpg?v=1" alt="Swipe a row to edit or delete" loading="lazy"></div><figcaption>Swipe to edit or delete</figcaption></figure>
-    <figure class="ph"><div class="ph__f"><img class="zoom" src="assets/cases/budgetsync/s08.jpg?v=1" alt="Delete asks first" loading="lazy"></div><figcaption>Delete asks first</figcaption></figure>
-  </div>
+    <figure class="ph"><div class="ph__f"><img class="zoom" src="assets/cases/budgetsync/s06.jpg?v=1" alt="Saved" loading="lazy"></div><figcaption>Saved, budget updated</figcaption></figure></div>
+    <div class="stp__track" data-group="Edit and delete"><figure class="ph"><div class="ph__f"><img class="zoom" src="assets/cases/budgetsync/s07.jpg?v=1" alt="Swipe a row to edit or delete" loading="lazy"></div><figcaption>Swipe to edit or delete</figcaption></figure>
+    <figure class="ph"><div class="ph__f"><img class="zoom" src="assets/cases/budgetsync/s08.jpg?v=1" alt="Delete asks first" loading="lazy"></div><figcaption>Delete asks first</figcaption></figure></div>
+  </div></div>
 </section>
 
 <!-- #04 -->
 <section class="cs-sec cs-sec--alt" id="insights">
   <div class="wrap">
-    <span class="cs-num">#04</span>
-    <h2 class="cs-h2">Insights</h2>
+    <span class="cs-num">#04<em>Insights</em></span>
+    <h2 class="cs-h2 cs-h2--idea">Donut, year and an honest trend</h2>
     <div class="cs-txt">
-      <h3>Donut, year and an honest trend</h3>
       <p>Insights shows the month or the year as a donut by category, with the saving on top and each category’s share below. The spending trend is cumulative and drawn against the budget line, and it stops at today instead of guessing the rest of the month. Any range can be picked, and the trend can be narrowed to one category.</p>
     </div>
-    <div class="phones phones--5">
-      <figure class="ph"><div class="ph__f"><img class="zoom" src="assets/cases/budgetsync/s09.jpg?v=1" alt="Monthly insights" loading="lazy"></div><figcaption>Month by category</figcaption></figure>
+    <div class="stp"><div class="stp__stage">
+    <div class="stp__track"><figure class="ph"><div class="ph__f"><img class="zoom" src="assets/cases/budgetsync/s09.jpg?v=1" alt="Monthly insights" loading="lazy"></div><figcaption>Month by category</figcaption></figure>
       <figure class="ph"><div class="ph__f"><img class="zoom" src="assets/cases/budgetsync/s10.jpg?v=1" alt="Yearly insights" loading="lazy"></div><figcaption>The whole year</figcaption></figure>
       <figure class="ph"><div class="ph__f"><img class="zoom" src="assets/cases/budgetsync/s11.jpg?v=1" alt="Spending trend against the budget" loading="lazy"></div><figcaption>Trend vs budget</figcaption></figure>
       <figure class="ph"><div class="ph__f"><img class="zoom" src="assets/cases/budgetsync/s12.jpg?v=1" alt="Trend for one category" loading="lazy"></div><figcaption>One category</figcaption></figure>
-      <figure class="ph"><div class="ph__f"><img class="zoom" src="assets/cases/budgetsync/s13.jpg?v=1" alt="Custom date range" loading="lazy"></div><figcaption>Custom range</figcaption></figure>
-    </div>
-  </div>
+      <figure class="ph"><div class="ph__f"><img class="zoom" src="assets/cases/budgetsync/s13.jpg?v=1" alt="Custom date range" loading="lazy"></div><figcaption>Custom range</figcaption></figure></div>
+  </div></div>
+</div>
 </section>
 
 <!-- #05 -->
@@ -545,9 +666,8 @@ footer.site-footer{width:auto;margin:0}
       <figure class="ph"><div class="ph__f"><img class="zoom" src="assets/cases/budgetsync/s16.jpg?v=1" alt="Settle up" loading="lazy"></div><figcaption>Settle up</figcaption></figure>
     </div>
     <div class="cs-txt">
-      <span class="cs-num">#05</span>
-      <h2 class="cs-h2">Planner</h2>
-      <h3>Trips and dinners, then settle up</h3>
+      <span class="cs-num">#05<em>Planner</em></span>
+      <h2 class="cs-h2 cs-h2--idea">Trips and dinners, then settle up</h2>
       <p>Inside a household money is pooled, so there are no debts. Debts belong to the Planner: a trip, a wedding dinner, friends who are not in your house. Each event has participants with roles, a list of who paid what, and a settlement summary that shows who owes whom.</p>
     </div>
   </div>
@@ -556,28 +676,26 @@ footer.site-footer{width:auto;margin:0}
 <!-- #06 -->
 <section class="cs-sec cs-sec--alt" id="household">
   <div class="wrap">
-    <span class="cs-num">#06</span>
-    <h2 class="cs-h2">Household &amp; data</h2>
+    <span class="cs-num">#06<em>Household &amp; data</em></span>
+    <h2 class="cs-h2 cs-h2--idea">Invite, export, leave cleanly</h2>
     <div class="cs-txt">
-      <h3>Invite, export, leave cleanly</h3>
       <p>One code brings people into the household, and the person who invites pays while the people who join pay nothing. Analytics is a switch you can turn off. Exporting all your data is always free, and deleting the account explains what will happen to your data before it happens.</p>
     </div>
-    <div class="phones phones--4">
-      <figure class="ph"><div class="ph__f"><img class="zoom" src="assets/cases/budgetsync/s17.jpg?v=1" alt="Profile" loading="lazy"></div><figcaption>Profile</figcaption></figure>
+    <div class="stp"><div class="stp__stage">
+    <div class="stp__track"><figure class="ph"><div class="ph__f"><img class="zoom" src="assets/cases/budgetsync/s17.jpg?v=1" alt="Profile" loading="lazy"></div><figcaption>Profile</figcaption></figure>
       <figure class="ph"><div class="ph__f"><img class="zoom" src="assets/cases/budgetsync/s18.jpg?v=1" alt="Household invitation code" loading="lazy"></div><figcaption>One code for the household</figcaption></figure>
       <figure class="ph"><div class="ph__f"><img class="zoom" src="assets/cases/budgetsync/s19.jpg?v=1" alt="Analytics toggle, log out, delete account" loading="lazy"></div><figcaption>Analytics off, log out, delete</figcaption></figure>
-      <figure class="ph"><div class="ph__f"><img class="zoom" src="assets/cases/budgetsync/s20.jpg?v=1" alt="Export my data" loading="lazy"></div><figcaption>Export, always free</figcaption></figure>
-    </div>
-  </div>
+      <figure class="ph"><div class="ph__f"><img class="zoom" src="assets/cases/budgetsync/s20.jpg?v=1" alt="Export my data" loading="lazy"></div><figcaption>Export, always free</figcaption></figure></div>
+  </div></div>
+</div>
 </section>
 
 <!-- #07 -->
 <section class="cs-sec wrap" id="icon">
   <div class="cs-split cs-split--icon">
     <div class="cs-txt">
-      <span class="cs-num">#07</span>
-      <h2 class="cs-h2">App icon</h2>
-      <h3>A B with two chevrons</h3>
+      <span class="cs-num">#07<em>App icon</em></span>
+      <h2 class="cs-h2 cs-h2--idea">A B with two chevrons</h2>
       <p>The icon is my own drawing: a B with two chevrons, on the same violet as the app, with a white letter so it stays readable at home-screen size.</p>
     </div>
     <img class="icon-final" src="assets/cases/budgetsync/icon.png?v=1" alt="BudgetSync app icon" loading="lazy">
@@ -589,9 +707,8 @@ footer.site-footer{width:auto;margin:0}
   <div class="wrap">
     <div class="cs-split cs-split--proto">
       <div class="cs-txt">
-        <span class="cs-num">#08</span>
-        <h2 class="cs-h2">Built in code</h2>
-        <h3>Design decisions as commits</h3>
+        <span class="cs-num">#08<em>Built in code</em></span>
+        <h2 class="cs-h2 cs-h2--idea">Design decisions as commits</h2>
         <p>Because I build the app myself, design changes ship as code the same day. Every commit says what changed for the person using the app. A few, word for word:</p>
         <ul class="commits">
           <li><code>Tell people what they spent, not what they didn’t</code></li>
@@ -606,6 +723,7 @@ footer.site-footer{width:auto;margin:0}
     </div>
   </div>
 </section>
+</div>
 
 <!-- impact -->
 <section class="cs-impact wrap">
@@ -652,6 +770,43 @@ footer.site-footer{width:auto;margin:0}
 document.querySelectorAll('img.zoom').forEach(el=>el.addEventListener('click',()=>{i.src=el.dataset.full||el.src;b.classList.add('on')}));
 b.addEventListener('click',()=>b.classList.remove('on'));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')b.classList.remove('on')});})();
+</script>
+
+<script>
+/* steppers: list, arrows and tabs are built from the figures' captions */
+(function(){
+const pad=n=>String(n).padStart(2,'0'), arrow=d=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>';
+document.querySelectorAll('.stp').forEach(el=>{
+  const tracks=[...el.querySelectorAll('.stp__track')];let g=0,i=0;
+  const mk=(t,c)=>{const e=document.createElement(t);e.className=c;return e};
+  const side=mk('div','stp__side'),list=mk('ol','stp__list'),nav=mk('div','stp__nav'),tabs=mk('div','stp__tabs');
+  nav.innerHTML='<button type="button" aria-label="Previous screen">'+arrow('M19 12H5M11 6l-6 6 6 6')+'</button><span aria-live="polite"></span><button type="button" aria-label="Next screen">'+arrow('M5 12h14M13 6l6 6-6 6')+'</button>';
+  const [prev,next]=nav.querySelectorAll('button'),count=nav.querySelector('span');
+  side.append(list,nav);el.prepend(side);
+  if(tracks.length>1){tracks.forEach((t,n)=>{const b=mk('button','');b.type='button';b.textContent=t.dataset.group;b.onclick=()=>{g=n;build()};tabs.append(b)});el.prepend(tabs)}
+  const figs=()=>[...tracks[g].children];
+  function show(n){const f=figs();i=Math.max(0,Math.min(n,f.length-1));
+    f.forEach((x,k)=>x.classList.toggle('on',k===i));
+    [...list.children].forEach((li,k)=>{const b=li.firstChild;k===i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current')});
+    count.textContent=pad(i+1)+' / '+pad(f.length);prev.disabled=!i;next.disabled=i===f.length-1;
+    tracks[g].style.transform='translateX('+-(f[i].offsetLeft-f[0].offsetLeft)+'px)';
+    if(el.classList.contains('stp--wide'))el.querySelector('.stp__stage').style.height=f[i].offsetHeight+40+'px'}
+  function build(){tracks.forEach((t,n)=>t.hidden=n!==g);[...tabs.children].forEach((b,n)=>b.setAttribute('aria-pressed',n===g));
+    list.replaceChildren(...figs().map((f,k)=>{const li=document.createElement('li'),b=mk('button','');b.type='button';const n=document.createElement('b');n.textContent=pad(k+1);b.append(n,f.querySelector('figcaption').textContent);b.onclick=()=>show(k);li.append(b);return li}));
+    tracks[g].scrollLeft=0;show(0)}
+  prev.onclick=()=>show(i-1);next.onclick=()=>show(i+1);
+  /* a dimmed neighbour is a shortcut to that step, not a zoom */
+  el.querySelector('.stp__stage').addEventListener('click',e=>{const f=e.target.closest('figure');if(!f||f.classList.contains('on')||innerWidth<960)return;e.stopPropagation();show(figs().indexOf(f))},true);
+  addEventListener('resize',()=>show(i));
+  el.classList.add('js');build();
+});
+/* section menu: highlight the section being read */
+const links=[...document.querySelectorAll('.rail a')],secs=links.map(a=>document.querySelector(a.getAttribute('href'))),ol=document.querySelector('.rail ol');let cur=-1;
+function spy(){let n=0;secs.forEach((s,k)=>{if(s.getBoundingClientRect().top<innerHeight*.35)n=k});if(n===cur)return;cur=n;
+  links.forEach((a,k)=>{a.classList.toggle('on',k===n);k===n?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')});
+  if(ol.scrollWidth>ol.clientWidth)ol.scrollTo({left:links[n].offsetLeft-20,behavior:'smooth'})}
+addEventListener('scroll',spy,{passive:true});addEventListener('resize',spy);spy();
+})();
 </script>
 
 <footer class="site-footer" id="contact">

@@ -261,6 +261,146 @@ footer.site-footer .sf__cta:hover{border-color:#4AB3FD}
 .cs-split--site{grid-template-columns:1fr 640px;gap:72px;align-items:start}
 .scrollshot{height:820px;overflow-y:auto;border-radius:0 0 14px 14px;background:#fff;box-shadow:0 24px 50px rgba(0,0,0,.4);overscroll-behavior:contain}
 .scrollshot img{display:block;width:100%;height:auto}
+/* ==================== FLUID + SECTION MENU + STEPPERS (all case pages, 23 Dec 2026) ==================== */
+@media (min-width:960px){
+/* fluid between 960 and 1440: nothing is cut off on small laptops */
+body{width:auto;max-width:1440px;overflow-x:clip}
+header{width:100%}
+.cs-hero,.cs-strip,footer.site-footer{width:100vw;margin-left:calc(50% - 50vw)}
+.sf__inner{width:auto;max-width:1440px}
+.cs-summary{grid-template-columns:minmax(260px,400px) 1fr}
+.cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
+.card__img{height:auto;aspect-ratio:412/287}
+.cs-split--wg{grid-template-columns:1fr 1.6fr;gap:56px}
+.flow--grid .st{flex:1 1 0;width:auto}
+.flow--grid .st img{width:100%;height:auto;aspect-ratio:170/302}
+.cs-split{gap:56px}
+.cs-impact .big{font-size:clamp(84px,9.2vw,132px)}
+.mp-hero{width:100vw;margin-left:calc(50% - 50vw)}
+.mp-hero__in{width:auto;max-width:1440px}
+.cs-split--wheel{grid-template-columns:1fr minmax(0,380px)}
+.cs-split--proto{grid-template-columns:1fr 320px;gap:72px}
+.cs-split--site{grid-template-columns:1fr 1.35fr;gap:56px}
+.cs-split--icon{gap:56px}
+#planner .cs-split{grid-template-columns:1.45fr 1fr;gap:48px}
+#planner .phones{gap:18px}
+.people{gap:18px}
+.people figcaption{padding:20px 20px 24px}
+}
+@media (min-width:960px) and (max-width:1439px){
+.mp-hero{height:760px}
+.mp-hero__phones{transform:scale(.84);transform-origin:right top}
+.mp-hero h2{font-size:62px;line-height:68px}
+.mp-hero__txt{max-width:520px}
+.people{grid-template-columns:repeat(2,1fr)}
+.people figure{display:grid;grid-template-columns:150px 1fr;align-items:center;background:var(--glass)}
+.people img{height:100%;object-fit:cover}
+.phones--3{gap:22px}
+}
+@media (min-width:960px) and (max-width:1159px){
+.mp-hero{height:640px}
+.mp-hero__phones{transform:scale(.68)}
+.mp-hero h2{font-size:50px;line-height:56px}
+.mp-hero__txt{max-width:400px}
+}
+.board img,.br>img,.wg-kit img,.cs-icons img,.personas img,.scrollshot img{height:auto}
+/* idea headings: topic sits next to the number */
+.cs-num em{font-style:normal;font-weight:600;font-size:15px;color:var(--muted);margin-left:12px;vertical-align:2px}
+.cs-h2--idea{font-size:44px;line-height:50px;text-transform:none;letter-spacing:-1px;max-width:780px;margin:14px 0 22px;text-wrap:balance}
+
+/* section menu: left rail on desktop, bar on top below 1160 */
+.cs-body{position:relative}
+.rail ol{list-style:none}
+.rail a{display:block;color:rgba(255,255,255,.62);transition:color .2s}
+.rail a:hover,.rail a.on{color:#fff}
+.rail a:focus-visible,.stp button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+@media (min-width:1160px){
+.rail{position:absolute;left:72px;top:120px;bottom:120px;width:170px;z-index:4;pointer-events:none}
+.rail ol{position:sticky;top:96px;pointer-events:auto;border-left:1px solid var(--line)}
+.rail a{position:relative;padding:8px 0 8px 18px;font-size:14px;line-height:20px;font-weight:500}
+.rail a.on{font-weight:700}
+.rail a:before{content:"";position:absolute;left:-2px;top:6px;bottom:6px;width:3px;border-radius:3px;background:var(--blue);opacity:0;transition:opacity .2s}
+.rail a.on:before{opacity:1}
+.cs-body .cs-sec{padding-left:290px;padding-right:72px}
+.cs-body .cs-sec>.wrap{padding:0}
+}
+@media (max-width:1159px){
+.rail{position:sticky;top:0;z-index:6;background:rgba(13,16,25,.94);border-bottom:1px solid var(--line)}
+.rail ol{display:flex;gap:22px;overflow-x:auto;padding:0 20px;scrollbar-width:none}
+.rail ol::-webkit-scrollbar{display:none}
+.rail li{flex:none}
+.rail a{padding:14px 0 12px;font-size:14px;line-height:20px;font-weight:600;border-bottom:2px solid transparent}
+.rail a.on{border-color:var(--blue)}
+.cs-body .cs-sec{scroll-margin-top:48px}
+}
+
+/* stepper: one screen at a time, the next ones waiting beside it */
+.stp{display:grid;grid-template-columns:minmax(220px,280px) minmax(0,1fr);gap:56px;margin-top:48px;align-items:start}
+.stp button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+.stp__tabs{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;margin-bottom:-16px}
+.stp .stp__tabs button{padding:9px 18px;border-radius:100px;border:1px solid var(--line);font-size:15px;line-height:22px;font-weight:600;color:rgba(255,255,255,.75);transition:background .2s,border-color .2s}
+.stp .stp__tabs button:hover{border-color:var(--blue)}
+.stp .stp__tabs button[aria-pressed=true]{background:rgba(74,179,253,.14);border-color:var(--blue);color:#fff}
+.stp__side{padding-top:12px}
+.stp__list{list-style:none}
+.stp__list button{display:grid;grid-template-columns:34px 1fr;width:100%;padding:13px 0;border-bottom:1px solid var(--line);font-size:17px;line-height:24px;color:rgba(255,255,255,.62);transition:color .2s}
+.stp .stp__list button{color:rgba(255,255,255,.62);border-bottom:1px solid var(--line)}
+.stp__list b{font-size:14px;font-weight:700}
+.stp .stp__list button:hover{color:#fff}
+.stp .stp__list button[aria-current]{color:#fff;font-weight:700}
+.stp__list button[aria-current] b{color:var(--blue)}
+.stp__nav{display:flex;align-items:center;gap:16px;margin-top:28px;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+.stp .stp__nav button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;transition:border-color .2s,opacity .2s}
+.stp .stp__nav button:hover{border-color:var(--blue)}
+.stp .stp__nav button:disabled{opacity:.3;cursor:default;border-color:var(--line)}
+.stp__nav svg{width:20px;height:20px}
+.stp__stage{overflow:hidden;padding-bottom:40px}
+.stp__track{display:flex;gap:28px;align-items:flex-start;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.stp__track[hidden]{display:none}
+.stp__track>figure{flex:0 0 300px;margin:0;transition:opacity .3s}
+.stp__track>.br{flex-basis:min(620px,88%)}
+.stp__track>.br>img{aspect-ratio:1300/812;object-fit:cover;object-position:top}
+.stp__track .st,.stp__track>.st{width:auto;flex-basis:280px}
+.stp__track>.st img{width:100%;height:auto;aspect-ratio:540/960;border-radius:24px}
+@media (min-width:960px){
+.stp.js .stp__track>figure:not(.on){opacity:.32}
+.stp.js .stp__track>figure:not(.on):hover{opacity:.6}
+.stp.js .stp__track>figure:not(.on) img{cursor:pointer}
+.stp.js figcaption{display:none}
+}
+@media (max-width:959px){
+.cs-h2--idea{font-size:28px!important;line-height:34px!important;letter-spacing:-.5px!important}
+.stp{display:block;margin-top:28px}
+.stp__side{display:none}
+.stp__tabs{flex-wrap:nowrap;overflow-x:auto;margin:0 -20px 22px;padding:0 20px;scrollbar-width:none}
+.stp__tabs button{flex:none}
+.stp__stage{margin:0 -20px;padding:0}
+.stp__track{overflow-x:auto;scroll-snap-type:x mandatory;gap:18px;padding:0 20px 12px;scrollbar-width:none;transform:none!important}
+.stp__track::-webkit-scrollbar,.stp__tabs::-webkit-scrollbar{display:none}
+.stp__track>figure,.stp__track>.st{flex:0 0 min(62%,260px);scroll-snap-align:center}
+.stp__track>.br{flex-basis:86%}
+}
+/* wide stepper: detailed desktop screens and boards keep the full column */
+.bd{margin:0}
+.bd .board{margin-top:0}
+.bd figcaption{font-size:13px;line-height:18px;color:rgba(255,255,255,.7);margin-top:10px;text-align:center}
+@media (min-width:960px){
+.stp--wide{grid-template-columns:minmax(0,1fr);gap:28px}
+.stp--wide .stp__side{display:flex;justify-content:space-between;align-items:flex-start;gap:32px;padding:0}
+.stp--wide .stp__list{display:flex;flex-wrap:wrap;gap:8px 26px}
+.stp.stp--wide .stp__list button{display:flex;gap:8px;padding:10px 0;border-bottom:2px solid transparent;font-size:16px}
+.stp.stp--wide .stp__list button[aria-current]{border-color:var(--blue)}
+.stp--wide .stp__nav{margin:0;flex:none}
+.stp--wide .stp__stage{transition:height .35s}
+.stp--wide .stp__track>figure{flex-basis:92%}
+.stp--wide .stp__track>.br>img{height:auto;aspect-ratio:auto}
+}
+@media (max-width:959px){
+.stp__stage{height:auto!important}
+.stp__track>.bd{flex-basis:86%}
+}
+@media (prefers-reduced-motion:reduce){.stp__track,.stp__track>figure{transition:none}html{scroll-behavior:auto}}
+/* ==================== /FLUID + SECTION MENU + STEPPERS ==================== */
 /* ==================== MOBILE (phones · generated from _work/scripts/mobile/*.css) ==================== */
 @media (max-width:959px){
 /* shell: every page */
@@ -436,55 +576,41 @@ footer.site-footer{width:auto;margin:0}
   </div>
 </section>
 
-<section class="cs-process wrap">
-  <h2>The process</h2>
-  <div class="cs-steps">
-    <a class="cs-step" href="#research"><b>#01</b><h3>Research</h3><p>Nine steps, four audiences.</p><i>View ↓</i></a>
-    <a class="cs-step" href="#wireframes"><b>#02</b><h3>Flows &amp; wireframes</h3><p>150+ wireframes before any pixels.</p><i>View ↓</i></a>
-    <a class="cs-step" href="#interviews"><b>#03</b><h3>Interviews</h3><p>What patients liked, and feared.</p><i>View ↓</i></a>
-    <a class="cs-step" href="#patient"><b>#04</b><h3>Patient web app</h3><p>Home, forms, profile, appointments.</p><i>View ↓</i></a>
-    <a class="cs-step" href="#mobile"><b>#05</b><h3>Mobile</h3><p>Invite, messaging and video on the phone.</p><i>View ↓</i></a>
-    <a class="cs-step" href="#teledent"><b>#06</b><h3>Teledent video calls</h3><p>Remote exams for dental practices.</p><i>View ↓</i></a>
-    <a class="cs-step" href="#system"><b>#07</b><h3>Style guide</h3><p>Icons and illustrations.</p><i>View ↓</i></a>
-    <a class="cs-step" href="#website"><b>#08</b><h3>Website</h3><p>The site that brings providers in.</p><i>View ↓</i></a>
-  </div>
-</section>
+<div class="cs-body">
+<nav class="rail" aria-label="Sections"><ol><li><a href="#research">Research</a></li><li><a href="#wireframes">Flows &amp; wireframes</a></li><li><a href="#interviews">Interviews</a></li><li><a href="#patient">Patient web app</a></li><li><a href="#mobile">Mobile</a></li><li><a href="#teledent">Teledent video calls</a></li><li><a href="#system">Style guide</a></li><li><a href="#website">Website</a></li></ol></nav>
 
 <!-- #01 -->
 <section class="cs-sec wrap" id="research">
-  <span class="cs-num">#01</span>
-  <h2 class="cs-h2">Research</h2>
+  <span class="cs-num">#01<em>Research</em></span>
+  <h2 class="cs-h2 cs-h2--idea">Nine steps, four audiences</h2>
   <div class="cs-txt">
-    <h3>Nine steps, four audiences</h3>
     <p>The work ran in three stages: research (competitive analysis, data from the sister product Teledent, user feedback), plan (user stories, flows, the red routes that must never break) and explore (sketches, wireframes, prototypes). It also showed that Dentistry.one serves four audiences, each with a different reason to care: health plans, employers, dental service organisations and individuals and families.</p>
   </div>
-  <div class="board"><img class="zoom" src="assets/cases/dentistry/research.jpg?v=1" alt="Research process: competitive analysis, data analysis, user feedback, user stories, user flows, red routes, brainstorm and sketch, wireframe, prototypes" loading="lazy"></div>
-  <div class="board"><img class="zoom" src="assets/cases/dentistry/audiences.jpg?v=1" alt="Four audiences: health plans, employers, dental service organisations, individuals and families" loading="lazy"></div>
+  <div class="board"><img class="zoom" src="assets/cases/dentistry/research.jpg?v=1" alt="Research process: competitive analysis, data analysis, user feedback, user stories, user flows, red routes, brainstorm and sketch, wireframe, prototypes" loading="lazy" width="1600" height="748"></div>
+  <div class="board"><img class="zoom" src="assets/cases/dentistry/audiences.jpg?v=1" alt="Four audiences: health plans, employers, dental service organisations, individuals and families" loading="lazy" width="1600" height="807"></div>
 </section>
 
 <!-- #02 -->
 <section class="cs-sec cs-sec--alt" id="wireframes">
   <div class="wrap">
-    <span class="cs-num">#02</span>
-    <h2 class="cs-h2">Flows &amp; wireframes</h2>
+    <span class="cs-num">#02<em>Flows &amp; wireframes</em></span>
+    <h2 class="cs-h2 cs-h2--idea">150+ wireframes before any pixels</h2>
     <div class="cs-txt">
-      <h3>150+ wireframes before any pixels</h3>
       <p>The patient flow runs from login or sign-up through the dashboard to choosing a dentist, filling in a form and picking an insurance option. Every screen on it was wireframed first, more than 150 in total, and tested as a clickable prototype before the visual design started.</p>
     </div>
-    <div class="board"><img class="zoom" src="assets/cases/dentistry/flow.jpg?v=1" alt="User flowchart" loading="lazy"></div>
-    <div class="board"><img class="zoom" src="assets/cases/dentistry/wireframes.jpg?v=1" alt="150+ wireframes" loading="lazy"></div>
+    <div class="board"><img class="zoom" src="assets/cases/dentistry/flow.jpg?v=1" alt="User flowchart" loading="lazy" width="1600" height="837"></div>
+    <div class="board"><img class="zoom" src="assets/cases/dentistry/wireframes.jpg?v=1" alt="150+ wireframes" loading="lazy" width="1600" height="1815"></div>
   </div>
 </section>
 
 <!-- #03 -->
 <section class="cs-sec wrap" id="interviews">
-  <span class="cs-num">#03</span>
-  <h2 class="cs-h2">Interviews</h2>
+  <span class="cs-num">#03<em>Interviews</em></span>
+  <h2 class="cs-h2 cs-h2--idea">What patients liked, and feared</h2>
   <div class="cs-txt">
-    <h3>What patients liked, and feared</h3>
     <p>Video interviews with users confirmed the idea and showed where the design had to work harder.</p>
   </div>
-  <div class="board"><img class="zoom" src="assets/cases/dentistry/interviews.jpg?v=4" alt="User interviews over video" loading="lazy"></div>
+  <div class="board"><img class="zoom" src="assets/cases/dentistry/interviews.jpg?v=4" alt="User interviews over video" loading="lazy" width="1600" height="689"></div>
   <div class="findings">
     <div class="cs-card"><span class="cs-sub" style="display:block">What worked</span>
       <ul class="cs-list"><li><b>Convenience</b> was the main benefit: no travel time, no travel cost.</li><li><b>Accessibility</b> improved for people in remote areas and with limited mobility.</li><li><b>Teleconsultations</b> felt right for check-ups and minor issues, with quick access to advice.</li></ul></div>
@@ -497,28 +623,28 @@ footer.site-footer{width:auto;margin:0}
 <!-- #04 -->
 <section class="cs-sec cs-sec--alt" id="patient">
   <div class="wrap">
-    <span class="cs-num">#04</span>
-    <h2 class="cs-h2">Patient web app</h2>
+    <span class="cs-num">#04<em>Patient web app</em></span>
+    <h2 class="cs-h2 cs-h2--idea">Three ways to get help, each with a clear price</h2>
     <div class="cs-txt">
-      <h3>Home, forms, profile, appointments</h3>
       <p>Home answers “how can we help you?” with three paths: a care concierge, a dentist and educational resources, each with a clear price (free, or a paid video consult and health report). Patient forms became friendly cards, the profile holds personal, insurance and payment details in one place, and appointments show their status at a glance.</p>
     </div>
     <figure class="br br--wide"><div class="br__bar"><i></i><i></i><i></i></div><video src="assets/cases/dentistry/vc_desktop.mp4?v=1" poster="assets/cases/dentistry/vc_desktop_poster.jpg?v=1" autoplay muted loop playsinline></video><figcaption>Prototype: choosing a live video consult</figcaption></figure>
-    <div class="board"><img class="zoom" src="assets/cases/dentistry/ui_home.jpg?v=1" alt="Homepage" loading="lazy"></div>
-    <div class="board"><img class="zoom" src="assets/cases/dentistry/ui_forms.jpg?v=1" alt="Patient forms" loading="lazy"></div>
-    <div class="board"><img class="zoom" src="assets/cases/dentistry/ui_profile.jpg?v=1" alt="Profile" loading="lazy"></div>
-    <div class="board"><img class="zoom" src="assets/cases/dentistry/ui_appts.jpg?v=1" alt="Appointments" loading="lazy"></div>
-    <div class="board"><img class="zoom" src="assets/cases/dentistry/ui_upcoming.jpg?v=1" alt="Upcoming appointments" loading="lazy"></div>
-    <div class="board"><img class="zoom" src="assets/cases/dentistry/ui_video.jpg?v=1" alt="Video call" loading="lazy"></div>
-  </div>
+    <div class="stp stp--wide"><div class="stp__stage">
+    <div class="stp__track"><figure class="bd"><div class="board"><img class="zoom" src="assets/cases/dentistry/ui_home.jpg?v=1" width="1600" height="704" alt="Homepage" loading="lazy"></div><figcaption>Homepage</figcaption></figure>
+<figure class="bd"><div class="board"><img class="zoom" src="assets/cases/dentistry/ui_forms.jpg?v=1" width="1600" height="741" alt="Patient forms" loading="lazy"></div><figcaption>Patient forms</figcaption></figure>
+<figure class="bd"><div class="board"><img class="zoom" src="assets/cases/dentistry/ui_profile.jpg?v=1" width="1600" height="1037" alt="Profile" loading="lazy"></div><figcaption>Profile</figcaption></figure>
+<figure class="bd"><div class="board"><img class="zoom" src="assets/cases/dentistry/ui_appts.jpg?v=1" width="1600" height="963" alt="Appointments" loading="lazy"></div><figcaption>Appointments</figcaption></figure>
+<figure class="bd"><div class="board"><img class="zoom" src="assets/cases/dentistry/ui_upcoming.jpg?v=1" width="1600" height="778" alt="Upcoming appointments" loading="lazy"></div><figcaption>Upcoming appointments</figcaption></figure>
+<figure class="bd"><div class="board"><img class="zoom" src="assets/cases/dentistry/ui_video.jpg?v=1" width="1600" height="1037" alt="Video call" loading="lazy"></div><figcaption>Video call</figcaption></figure></div>
+  </div></div>
+</div>
 </section>
 
 <!-- #05 -->
 <section class="cs-sec wrap" id="mobile">
-  <span class="cs-num">#05</span>
-  <h2 class="cs-h2">Mobile</h2>
+  <span class="cs-num">#05<em>Mobile</em></span>
+  <h2 class="cs-h2 cs-h2--idea">From a text message to a dentist</h2>
   <div class="cs-txt">
-    <h3>From a text message to a dentist</h3>
     <p>Many patients arrive through a referral: a text from their health plan with a link. The mobile flow takes them from that message to sign-up, into a message thread with the care team, and on to a live video consult with a dentist.</p>
   </div>
   <div class="mloops">
@@ -531,31 +657,29 @@ footer.site-footer{width:auto;margin:0}
 <!-- #06 -->
 <section class="cs-sec cs-sec--alt" id="teledent">
   <div class="wrap">
-    <span class="cs-num">#06</span>
-    <h2 class="cs-h2">Teledent video calls</h2>
+    <span class="cs-num">#06<em>Teledent video calls</em></span>
+    <h2 class="cs-h2 cs-h2--idea">A video room each practice can brand as its own</h2>
     <div class="cs-txt">
-      <h3>Remote exams for dental practices</h3>
       <p>Teledent is the provider side: a video room each practice can brand as its own. The host lets patients in from a waiting room, switches between gallery, spotlight and sidebar layouts, pins the camera that matters, and captures still images of the patient’s teeth during the call, which are saved straight to the case.</p>
     </div>
-    <div class="browsers">
-      <figure class="br"><div class="br__bar"><i></i><i></i><i></i></div><img class="zoom" src="assets/cases/dentistry/td_waiting.jpg?v=1" alt="Waiting to join" loading="lazy"><figcaption>Waiting room</figcaption></figure>
-      <figure class="br"><div class="br__bar"><i></i><i></i><i></i></div><img class="zoom" src="assets/cases/dentistry/td_gallery.jpg?v=1" alt="Gallery layout with seven attendees" loading="lazy"><figcaption>Gallery layout</figcaption></figure>
-      <figure class="br"><div class="br__bar"><i></i><i></i><i></i></div><img class="zoom" src="assets/cases/dentistry/td_sidebar.jpg?v=1" alt="Sidebar layout with participants and captured images" loading="lazy"><figcaption>Participants and captured images</figcaption></figure>
-      <figure class="br"><div class="br__bar"><i></i><i></i><i></i></div><img class="zoom" src="assets/cases/dentistry/td_spot.jpg?v=1" alt="Spotlight layout for the exam" loading="lazy"><figcaption>Spotlight for the exam</figcaption></figure>
-    </div>
+    <div class="stp stp--wide"><div class="stp__stage">
+    <div class="stp__track"><figure class="br"><div class="br__bar"><i></i><i></i><i></i></div><img class="zoom" src="assets/cases/dentistry/td_waiting.jpg?v=1" width="1200" height="779" alt="Waiting to join" loading="lazy"><figcaption>Waiting room</figcaption></figure>
+<figure class="br"><div class="br__bar"><i></i><i></i><i></i></div><img class="zoom" src="assets/cases/dentistry/td_gallery.jpg?v=1" width="1200" height="779" alt="Gallery layout with seven attendees" loading="lazy"><figcaption>Gallery layout</figcaption></figure>
+<figure class="br"><div class="br__bar"><i></i><i></i><i></i></div><img class="zoom" src="assets/cases/dentistry/td_sidebar.jpg?v=1" width="1200" height="779" alt="Sidebar layout with participants and captured images" loading="lazy"><figcaption>Participants and captured images</figcaption></figure>
+<figure class="br"><div class="br__bar"><i></i><i></i><i></i></div><img class="zoom" src="assets/cases/dentistry/td_spot.jpg?v=1" width="1200" height="779" alt="Spotlight layout for the exam" loading="lazy"><figcaption>Spotlight for the exam</figcaption></figure></div>
+  </div></div>
   </div>
 </section>
 
 <!-- #07 -->
 <section class="cs-sec wrap" id="system">
-  <span class="cs-num">#07</span>
-  <h2 class="cs-h2">Style guide</h2>
+  <span class="cs-num">#07<em>Style guide</em></span>
+  <h2 class="cs-h2 cs-h2--idea">Friendly drawings keep a clinical product from feeling cold</h2>
   <div class="cs-txt">
-    <h3>Icons and illustrations</h3>
     <p>A rounded line icon set in light and dark versions covers media, camera, calendar, messaging and calls, and friendly illustrations of patients and dentists keep a clinical product from feeling cold. Both sit in the component library the developers built from.</p>
   </div>
-  <div class="board"><img class="zoom" src="assets/cases/dentistry/icons.jpg?v=1" alt="Icon set in light and dark versions" loading="lazy"></div>
-  <div class="board"><img class="zoom" src="assets/cases/dentistry/illus.jpg?v=1" alt="Illustrations" loading="lazy"></div>
+  <div class="board"><img class="zoom" src="assets/cases/dentistry/icons.jpg?v=1" alt="Icon set in light and dark versions" loading="lazy" width="1600" height="1963"></div>
+  <div class="board"><img class="zoom" src="assets/cases/dentistry/illus.jpg?v=1" alt="Illustrations" loading="lazy" width="1600" height="970"></div>
 </section>
 
 <!-- #08 -->
@@ -563,15 +687,15 @@ footer.site-footer{width:auto;margin:0}
   <div class="wrap">
     <div class="cs-split cs-split--site">
       <div class="cs-txt">
-        <span class="cs-num">#08</span>
-        <h2 class="cs-h2">Website</h2>
-        <h3>Dentistry without walls</h3>
+        <span class="cs-num">#08<em>Website</em></span>
+        <h2 class="cs-h2 cs-h2--idea">Dentistry without walls</h2>
         <p>The marketing site speaks to dentists who might join the network: what a virtual practice looks like, which appointments work over video, how the network is built and how patients find them. Scroll inside the frame to see the whole page.</p>
       </div>
-      <figure class="br br--scroll"><div class="br__bar"><i></i><i></i><i></i></div><div class="scrollshot"><img src="assets/cases/dentistry/website.jpg?v=1" alt="Dentistry.one marketing website, full page" loading="lazy"></div></figure>
+      <figure class="br br--scroll"><div class="br__bar"><i></i><i></i><i></i></div><div class="scrollshot"><img src="assets/cases/dentistry/website.jpg?v=1" alt="Dentistry.one marketing website, full page" loading="lazy" width="1200" height="12184"></div></figure>
     </div>
   </div>
 </section>
+</div>
 
 <!-- impact -->
 <section class="cs-impact wrap">
@@ -618,6 +742,43 @@ footer.site-footer{width:auto;margin:0}
 document.querySelectorAll('img.zoom').forEach(el=>el.addEventListener('click',()=>{i.src=el.dataset.full||el.src;b.classList.add('on')}));
 b.addEventListener('click',()=>b.classList.remove('on'));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')b.classList.remove('on')});})();
+</script>
+
+<script>
+/* steppers: list, arrows and tabs are built from the figures' captions */
+(function(){
+const pad=n=>String(n).padStart(2,'0'), arrow=d=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>';
+document.querySelectorAll('.stp').forEach(el=>{
+  const tracks=[...el.querySelectorAll('.stp__track')];let g=0,i=0;
+  const mk=(t,c)=>{const e=document.createElement(t);e.className=c;return e};
+  const side=mk('div','stp__side'),list=mk('ol','stp__list'),nav=mk('div','stp__nav'),tabs=mk('div','stp__tabs');
+  nav.innerHTML='<button type="button" aria-label="Previous screen">'+arrow('M19 12H5M11 6l-6 6 6 6')+'</button><span aria-live="polite"></span><button type="button" aria-label="Next screen">'+arrow('M5 12h14M13 6l6 6-6 6')+'</button>';
+  const [prev,next]=nav.querySelectorAll('button'),count=nav.querySelector('span');
+  side.append(list,nav);el.prepend(side);
+  if(tracks.length>1){tracks.forEach((t,n)=>{const b=mk('button','');b.type='button';b.textContent=t.dataset.group;b.onclick=()=>{g=n;build()};tabs.append(b)});el.prepend(tabs)}
+  const figs=()=>[...tracks[g].children];
+  function show(n){const f=figs();i=Math.max(0,Math.min(n,f.length-1));
+    f.forEach((x,k)=>x.classList.toggle('on',k===i));
+    [...list.children].forEach((li,k)=>{const b=li.firstChild;k===i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current')});
+    count.textContent=pad(i+1)+' / '+pad(f.length);prev.disabled=!i;next.disabled=i===f.length-1;
+    tracks[g].style.transform='translateX('+-(f[i].offsetLeft-f[0].offsetLeft)+'px)';
+    if(el.classList.contains('stp--wide'))el.querySelector('.stp__stage').style.height=f[i].offsetHeight+40+'px'}
+  function build(){tracks.forEach((t,n)=>t.hidden=n!==g);[...tabs.children].forEach((b,n)=>b.setAttribute('aria-pressed',n===g));
+    list.replaceChildren(...figs().map((f,k)=>{const li=document.createElement('li'),b=mk('button','');b.type='button';const n=document.createElement('b');n.textContent=pad(k+1);b.append(n,f.querySelector('figcaption').textContent);b.onclick=()=>show(k);li.append(b);return li}));
+    tracks[g].scrollLeft=0;show(0)}
+  prev.onclick=()=>show(i-1);next.onclick=()=>show(i+1);
+  /* a dimmed neighbour is a shortcut to that step, not a zoom */
+  el.querySelector('.stp__stage').addEventListener('click',e=>{const f=e.target.closest('figure');if(!f||f.classList.contains('on')||innerWidth<960)return;e.stopPropagation();show(figs().indexOf(f))},true);
+  addEventListener('resize',()=>show(i));
+  el.classList.add('js');build();
+});
+/* section menu: highlight the section being read */
+const links=[...document.querySelectorAll('.rail a')],secs=links.map(a=>document.querySelector(a.getAttribute('href'))),ol=document.querySelector('.rail ol');let cur=-1;
+function spy(){let n=0;secs.forEach((s,k)=>{if(s.getBoundingClientRect().top<innerHeight*.35)n=k});if(n===cur)return;cur=n;
+  links.forEach((a,k)=>{a.classList.toggle('on',k===n);k===n?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')});
+  if(ol.scrollWidth>ol.clientWidth)ol.scrollTo({left:links[n].offsetLeft-20,behavior:'smooth'})}
+addEventListener('scroll',spy,{passive:true});addEventListener('resize',spy);spy();
+})();
 </script>
 
 <footer class="site-footer" id="contact">

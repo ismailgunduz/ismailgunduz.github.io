@@ -209,7 +209,7 @@ footer.site-footer .sf__cta:hover{border-color:#4AB3FD}
 .to-top.on{opacity:1;visibility:visible;transform:none}
 .to-top:hover{background:#4AB3FD;border-color:#4AB3FD}
 .to-top svg{width:22px;height:22px}
-/* ==================== FLUID + SECTION MENU + STEPPERS (BiP trial, 23 Dec 2026) ==================== */
+/* ==================== FLUID + SECTION MENU + STEPPERS (all case pages, 23 Dec 2026) ==================== */
 @media (min-width:960px){
 /* fluid between 960 and 1440: nothing is cut off on small laptops */
 body{width:auto;max-width:1440px;overflow-x:clip}
@@ -224,7 +224,34 @@ header{width:100%}
 .flow--grid .st img{width:100%;height:auto;aspect-ratio:170/302}
 .cs-split{gap:56px}
 .cs-impact .big{font-size:clamp(84px,9.2vw,132px)}
+.mp-hero{width:100vw;margin-left:calc(50% - 50vw)}
+.mp-hero__in{width:auto;max-width:1440px}
+.cs-split--wheel{grid-template-columns:1fr minmax(0,380px)}
+.cs-split--proto{grid-template-columns:1fr 320px;gap:72px}
+.cs-split--site{grid-template-columns:1fr 1.35fr;gap:56px}
+.cs-split--icon{gap:56px}
+#planner .cs-split{grid-template-columns:1.45fr 1fr;gap:48px}
+#planner .phones{gap:18px}
+.people{gap:18px}
+.people figcaption{padding:20px 20px 24px}
 }
+@media (min-width:960px) and (max-width:1439px){
+.mp-hero{height:760px}
+.mp-hero__phones{transform:scale(.84);transform-origin:right top}
+.mp-hero h2{font-size:62px;line-height:68px}
+.mp-hero__txt{max-width:520px}
+.people{grid-template-columns:repeat(2,1fr)}
+.people figure{display:grid;grid-template-columns:150px 1fr;align-items:center;background:var(--glass)}
+.people img{height:100%;object-fit:cover}
+.phones--3{gap:22px}
+}
+@media (min-width:960px) and (max-width:1159px){
+.mp-hero{height:640px}
+.mp-hero__phones{transform:scale(.68)}
+.mp-hero h2{font-size:50px;line-height:56px}
+.mp-hero__txt{max-width:400px}
+}
+.board img,.br>img,.wg-kit img,.cs-icons img,.personas img,.scrollshot img{height:auto}
 /* idea headings: topic sits next to the number */
 .cs-num em{font-style:normal;font-weight:600;font-size:15px;color:var(--muted);margin-left:12px;vertical-align:2px}
 .cs-h2--idea{font-size:44px;line-height:50px;text-transform:none;letter-spacing:-1px;max-width:780px;margin:14px 0 22px;text-wrap:balance}
@@ -300,6 +327,25 @@ header{width:100%}
 .stp__track::-webkit-scrollbar,.stp__tabs::-webkit-scrollbar{display:none}
 .stp__track>figure,.stp__track>.st{flex:0 0 min(62%,260px);scroll-snap-align:center}
 .stp__track>.br{flex-basis:86%}
+}
+/* wide stepper: detailed desktop screens and boards keep the full column */
+.bd{margin:0}
+.bd .board{margin-top:0}
+.bd figcaption{font-size:13px;line-height:18px;color:rgba(255,255,255,.7);margin-top:10px;text-align:center}
+@media (min-width:960px){
+.stp--wide{grid-template-columns:minmax(0,1fr);gap:28px}
+.stp--wide .stp__side{display:flex;justify-content:space-between;align-items:flex-start;gap:32px;padding:0}
+.stp--wide .stp__list{display:flex;flex-wrap:wrap;gap:8px 26px}
+.stp.stp--wide .stp__list button{display:flex;gap:8px;padding:10px 0;border-bottom:2px solid transparent;font-size:16px}
+.stp.stp--wide .stp__list button[aria-current]{border-color:var(--blue)}
+.stp--wide .stp__nav{margin:0;flex:none}
+.stp--wide .stp__stage{transition:height .35s}
+.stp--wide .stp__track>figure{flex-basis:92%}
+.stp--wide .stp__track>.br>img{height:auto;aspect-ratio:auto}
+}
+@media (max-width:959px){
+.stp__stage{height:auto!important}
+.stp__track>.bd{flex-basis:86%}
 }
 @media (prefers-reduced-motion:reduce){.stp__track,.stp__track>figure{transition:none}html{scroll-behavior:auto}}
 /* ==================== /FLUID + SECTION MENU + STEPPERS ==================== */
@@ -534,7 +580,7 @@ footer.site-footer{width:auto;margin:0}
       <p>Services inside BiP were built by many teams, so we kept a shared kit of widgets on top of the design system: service rows with ratings and follow buttons, file cards, a weather card, campaign banners, a category grid for Discover, alerts for every state, a calendar, navigation and breadcrumbs, member lists, forms and buttons.</p>
       <p>Every widget comes in BiP’s blue with the same radius, spacing and type, so a new service could be put together from parts that already matched the rest of the app.</p>
     </div>
-    <figure class="wg-kit"><img class="zoom" src="assets/cases/bip/widgets_board.jpg?v=1" data-full="assets/cases/bip/widgets_board@full.jpg?v=1" alt="BiP widget kit: service row, file card, weather, banners, category grid, alerts, calendar, navigation, breadcrumbs, team list, buttons and forms" loading="lazy"></figure>
+    <figure class="wg-kit"><img class="zoom" src="assets/cases/bip/widgets_board.jpg?v=1" data-full="assets/cases/bip/widgets_board@full.jpg?v=1" alt="BiP widget kit: service row, file card, weather, banners, category grid, alerts, calendar, navigation, breadcrumbs, team list, buttons and forms" loading="lazy" width="1400" height="1723"></figure>
   </div>
 </section>
 
@@ -574,7 +620,7 @@ footer.site-footer{width:auto;margin:0}
     <p>The documentation home groups the APIs by what a business wants to do: take payments in an app, talk to customers, manage messages and build business apps, each with a short card and its own page.</p>
   </div>
   <div class="stp"><div class="stp__stage">
-    <div class="stp__track"><figure class="br"><div class="br__bar"><i></i><i></i><i></i></div><img class="zoom" src="assets/cases/bip/web_login.jpg?v=1" alt="Console sign-in" loading="lazy"><figcaption>Sign in</figcaption></figure><figure class="br"><div class="br__bar"><i></i><i></i><i></i></div><img class="zoom" src="assets/cases/bip/web_type.jpg?v=1" alt="Choose individual or corporate account" loading="lazy"><figcaption>Individual or corporate</figcaption></figure><figure class="br"><div class="br__bar"><i></i><i></i><i></i></div><img class="zoom" src="assets/cases/bip/web_purpose.jpg?v=1" alt="Sign-up form with purpose of use" loading="lazy"><figcaption>One form, with purpose of use</figcaption></figure><figure class="br"><div class="br__bar"><i></i><i></i><i></i></div><img class="zoom" src="assets/cases/bip/web_code.jpg?v=1" alt="Six-digit confirmation code" loading="lazy"><figcaption>Confirm with a code</figcaption></figure><figure class="br"><div class="br__bar"><i></i><i></i><i></i></div><img class="zoom" src="assets/cases/bip/web_docs.jpg?v=1" alt="BiP developer site, Documents page" loading="lazy"><figcaption>Documentation home</figcaption></figure></div>
+    <div class="stp__track"><figure class="br"><div class="br__bar"><i></i><i></i><i></i></div><img class="zoom" src="assets/cases/bip/web_login.jpg?v=1" alt="Console sign-in" loading="lazy" width="1300" height="812"><figcaption>Sign in</figcaption></figure><figure class="br"><div class="br__bar"><i></i><i></i><i></i></div><img class="zoom" src="assets/cases/bip/web_type.jpg?v=1" alt="Choose individual or corporate account" loading="lazy" width="1300" height="812"><figcaption>Individual or corporate</figcaption></figure><figure class="br"><div class="br__bar"><i></i><i></i><i></i></div><img class="zoom" src="assets/cases/bip/web_purpose.jpg?v=1" alt="Sign-up form with purpose of use" loading="lazy" width="1300" height="812"><figcaption>One form, with purpose of use</figcaption></figure><figure class="br"><div class="br__bar"><i></i><i></i><i></i></div><img class="zoom" src="assets/cases/bip/web_code.jpg?v=1" alt="Six-digit confirmation code" loading="lazy" width="1300" height="812"><figcaption>Confirm with a code</figcaption></figure><figure class="br"><div class="br__bar"><i></i><i></i><i></i></div><img class="zoom" src="assets/cases/bip/web_docs.jpg?v=1" alt="BiP developer site, Documents page" loading="lazy" width="1100" height="1239"><figcaption>Documentation home</figcaption></figure></div>
   </div></div>
 </section>
 
@@ -587,7 +633,7 @@ footer.site-footer{width:auto;margin:0}
         <h2 class="cs-h2 cs-h2--idea">One icon language and one blue for every team</h2>
         <p>As BiP grew, the team created an atomic design system: shared atoms such as colours, type and icons, built up into components and full screens, so every team could ship features that look like one app. I worked on it and drew icons for it. The icon set uses one stroke weight, rounded ends and the same corner radius across messaging, calls, media editing and payments.</p>
       </div>
-      <div class="cs-icons"><img class="zoom" src="assets/cases/bip/icons_crop.png" alt="BiP icon set" loading="lazy"></div>
+      <div class="cs-icons"><img class="zoom" src="assets/cases/bip/icons_crop.png" alt="BiP icon set" loading="lazy" width="1880" height="1980"></div>
     </div>
     <div class="cs-txt" style="margin-top:90px">
       <h3>Two illustration styles, one blue</h3>
@@ -670,7 +716,8 @@ document.querySelectorAll('.stp').forEach(el=>{
     f.forEach((x,k)=>x.classList.toggle('on',k===i));
     [...list.children].forEach((li,k)=>{const b=li.firstChild;k===i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current')});
     count.textContent=pad(i+1)+' / '+pad(f.length);prev.disabled=!i;next.disabled=i===f.length-1;
-    tracks[g].style.transform='translateX('+-(f[i].offsetLeft-f[0].offsetLeft)+'px)'}
+    tracks[g].style.transform='translateX('+-(f[i].offsetLeft-f[0].offsetLeft)+'px)';
+    if(el.classList.contains('stp--wide'))el.querySelector('.stp__stage').style.height=f[i].offsetHeight+40+'px'}
   function build(){tracks.forEach((t,n)=>t.hidden=n!==g);[...tabs.children].forEach((b,n)=>b.setAttribute('aria-pressed',n===g));
     list.replaceChildren(...figs().map((f,k)=>{const li=document.createElement('li'),b=mk('button','');b.type='button';const n=document.createElement('b');n.textContent=pad(k+1);b.append(n,f.querySelector('figcaption').textContent);b.onclick=()=>show(k);li.append(b);return li}));
     tracks[g].scrollLeft=0;show(0)}
